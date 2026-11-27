@@ -116,20 +116,43 @@ body.night #dev{color:#9aaa9f}
 .tsc h3{margin:0;font-size:20px;font-weight:400;padding:2px 12px 7px;display:flex;align-items:center;line-height:2.1}
 .tsc h3 s{width:28px;height:28px;border-radius:50%;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font:600 15px system-ui;margin-left:10px;flex:none}
 .tsc ul{list-style:none;margin:0;padding:6px 12px 8px}.tsc li{font-size:19px;line-height:2.4;padding:0 4px;text-align:justify}.tsc li:before{content:"•";margin-left:8px;opacity:.6}
+.fbh{font-size:19px;line-height:2;color:var(--acc)}
+.stars{display:flex;gap:4px;direction:ltr;justify-content:center;margin:6px 0 2px}
+.stars button{background:none;border:0;font-size:46px;line-height:1.1;padding:0 3px;color:#c9c3ad}
+.stars button.on{color:#f5b301;text-shadow:0 2px 8px #f5b30170}
+body.night .stars button{color:#3b4a41}body.night .stars button.on{color:#f5b301}
+.fbrl{text-align:center;color:var(--mut);min-height:28px;font-size:16px}
+.fbt{display:flex;gap:8px}
+.fbt button{flex:1;font:inherit;font-size:16px;border:2px solid var(--rule);border-radius:14px;padding:8px 4px;background:var(--card);color:var(--ink);line-height:1.7}
+.fbt button span{font-size:22px}
+.fbt .t0.on{background:#d9453b;border-color:#d9453b;color:#fff}
+.fbt .t1.on{background:#e5a21a;border-color:#e5a21a;color:#3a2a00}
+.fbt .t2.on{background:#2f6fd6;border-color:#2f6fd6;color:#fff}
+.fbimg{display:block;text-align:center;border:2px dashed var(--rule);border-radius:14px;padding:12px;font-size:17px;color:var(--acc);background:var(--card)}
+.fbpv{display:flex;align-items:center;gap:10px;margin-top:8px}
+.fbpv img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--rule)}
+.fbpv button{border:0;background:#d9453b;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:15px}
+.fbs{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.fbs button{font:inherit;font-size:19px;color:#fff;border:0;border-radius:16px;padding:13px;box-shadow:0 4px 10px rgba(0,0,0,.18);line-height:1.6}
+.fbs .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.fbs .em{background:linear-gradient(135deg,#4285f4,#1a56c4)}
+.fbs button:disabled{opacity:.4;box-shadow:none;filter:grayscale(.4)}
+.fbm{text-align:center;color:var(--mut);font-size:15px;margin-top:10px;line-height:1.8}
+.fbn{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 20px;line-height:1.8}
 </style>
 </head>
 <body>
 <div id="hd"><button id="hb" class="bk" aria-label="Back"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><b>Usman Notes</b><span id="pn"></span></div>
 <div id="stage"><div id="book"><div class="layer" id="under"></div><div class="layer" id="top"></div><div class="layer" id="flapw"><div id="flap"></div></div></div></div>
 <div id="ft"><div id="bar">
-<button class="ic" id="bset"><i>⚙</i><span>سیٹنگز</span></button>
-<button class="ic" id="bbk"><i>📚</i><span>سورتیں</span></button>
-<button class="ic" id="bbm"><i>☆</i><span>بُک مارک</span></button>
-<button class="ic" id="bsr"><i>🔍</i><span>تلاش</span></button>
 <button class="ic gold" id="btf"><i>📖</i><span>تفسیر</span></button>
-<button class="ic" id="bpen"><i>✏</i><span>قلم</span></button>
+<button class="ic" id="bsr"><i>🔍</i><span>تلاش</span></button>
+<button class="ic" id="bbk"><i>📚</i><span>سورتیں</span></button>
 <button class="ic" id="bnote"><i>📝</i><span>نوٹ</span></button>
+<button class="ic" id="bpen"><i>✏</i><span>قلم</span></button>
 <button class="ic" id="bfb"><i>💬</i><span>فیڈ بیک</span></button>
+<button class="ic" id="bset"><i>⚙</i><span>سیٹنگز</span></button>
+<button class="ic" id="bbm"><i>☆</i><span>بُک مارک</span></button>
 </div></div>
 <div id="bd"></div><div id="sh"></div><div id="toast"></div>
 <div id="splash"><img src="icon-192.png" alt=""><h1>Usman Notes</h1><p>مطالعۂ قرآن حکیم</p><div id="old">یہ براؤزر پرانا ہے۔ براہ کرم Chrome میں کھولیں، ورنہ ایپ ٹھیک نہیں چلے گی۔</div><button data-c="11">11th Syllabus<br>(Part I)</button><button data-c="12">12th Syllabus<br>(Part II)</button><div id="dev">Developed by Ashfaq Khan</div></div>
@@ -301,7 +324,8 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.src){tfShow(+d.rk,d.src);return}
   if(d.rk!==undefined){tfMenu(+d.rk);return}
   if(d.a==="clr"){delete S.ink[K()];apply();toast("لکھائی مٹا دی");return}
-  if(d.fbc!==undefined){document.querySelectorAll("[data-fbc]").forEach(function(x){x.className=x.dataset.fbc===d.fbc?"on":""});return}
+  if(d.st!==undefined){FBS.r=+d.st;fbUpd();return}
+  if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
   if(d.a==="dl"){dlAll();return}
   if(d.a==="bk"){lock=false;nav(S.cls?"books":"splash");return}
@@ -309,7 +333,8 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.a==="ns"){var tv=$("nt").value.trim(),k=K(),i=+d.i;if(!tv){if(i>-1)S.nt[k].splice(i,1)}else if(i>-1)S.nt[k][i].t=tv;else(S.nt[k]=S.nt[k]||[]).push({x:+d.x,y:+d.y,t:tv});apply();close_();return}
   if(d.a==="nd"){S.nt[K()].splice(+d.i,1);apply();close_()}};
 sh.addEventListener("click",onAct);fp.addEventListener("click",onAct);$("splash").addEventListener("click",onAct);
-fp.addEventListener("input",function(e){if(e.target.id==="q")res(e.target.value.trim())});
+fp.addEventListener("input",function(e){var i=e.target.id;if(i==="q")res(e.target.value.trim());else if(i==="fbn"){S.fbn=e.target.value;sv()}else if(i==="fbt")fbUpd()});
+fp.addEventListener("change",function(e){if(e.target.id==="fbi"){var f=e.target.files&&e.target.files[0];FBS.img=(f&&f.type.indexOf("image")===0)?f:null;fbPv()}});
 $("bset").onclick=function(){settings()};$("bbk").onclick=function(){nav(S.cls?"books":"splash")};$("hb").onclick=goBack;
 $("bsr").onclick=srch;$("btf").onclick=function(){S.book?tfOpen():toast("پہلے سورت منتخب کریں")};
 $("bpen").onclick=function(){mode=mode==="pen"?"":"pen";apply();if(mode)toast("قلم آن — اب صفحے پر لکھیں")};
@@ -319,15 +344,39 @@ ld();try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js")}catc
 try{history.pushState({u:1},"")}catch(e){}
 window.addEventListener("popstate",function(){if(goBack()){try{history.pushState({u:1},"")}catch(e){}}});
 if(!window.PointerEvent||!(window.CSS&&CSS.supports&&CSS.supports("clip-path","polygon(0 0,10px 0,10px 10px)")))$("old").style.display="block";
-var FB={mail:"",wa:"",gh:""};
-function fbMsg(){var t=$("fbt")?$("fbt").value:"",c=document.querySelector("#fp [data-fbc].on"),b=BK[S.book];return"Usman Notes (نسخہ 11)\\nقسم: "+(c?c.textContent:"-")+"\\nسورت/صفحہ: "+(b?b.n+" / "+(S.page+1):"-")+"\\n\\n"+t}
-function feedback(){fp.innerHTML='<div class="fh">'+BKB+'<b>💬 فیڈ بیک</b></div><div class="fb"><div>اپنی رائے، غلطی کی نشاندہی یا سوال لکھیں:</div><div class="sg" style="margin-top:8px"><button data-fbc="غلطی" class="on">🐞 غلطی</button><button data-fbc="مشورہ">💡 مشورہ</button><button data-fbc="سوال">❓ سوال</button></div><textarea id="fbt" placeholder="یہاں لکھیں…"></textarea><div class="sg"><button data-fb="share">📤 بھیجیں (واٹس ایپ / ای میل / کوئی بھی ایپ)</button>'+(FB.mail?'<button data-fb="mail">✉ ای میل</button>':'')+(FB.wa?'<button data-fb="wa">واٹس ایپ</button>':'')+(FB.gh?'<button data-fb="gh">GitHub</button>':'')+'<button data-fb="copy">📋 کاپی</button></div><div id="fbs" style="color:var(--mut);font-size:14px;margin-top:8px"></div></div>';fp.className="on";fp.dataset.k="o"}
-function fbSend(k){var m=fbMsg(),st=$("fbs");
-  if(k==="mail"){location.href="mailto:"+FB.mail+"?subject="+encodeURIComponent("Usman Notes فیڈ بیک")+"&body="+encodeURIComponent(m);return}
-  if(k==="wa"){window.open("https://wa.me/"+FB.wa+"?text="+encodeURIComponent(m));return}
-  if(k==="gh"){window.open(FB.gh+"/issues/new?title="+encodeURIComponent("Usman Notes فیڈ بیک")+"&body="+encodeURIComponent(m));return}
-  if(k==="share"&&navigator.share){navigator.share({title:"Usman Notes فیڈ بیک",text:m}).catch(function(){});return}
-  try{var ta=document.createElement("textarea");ta.value=m;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);if(st)st.textContent="✓ متن کاپی ہو گیا؛ اب جس ایپ میں چاہیں پیسٹ کر کے بھیج دیں۔"}catch(e){if(st)st.textContent="متن کو خود کاپی کر لیں۔"}}
+var FB={mail:"ashfuqkhani9@gmail.com",wa:"923089093980",wan:"03089093980"},
+FT=[["غلطی کی نشاندہی","🐞","t0"],["رائے","💡","t1"],["سوال","❓","t2"]],
+FBS={r:0,t:"",img:null};
+function fbMsg(){var b=BK[S.book],n=$("fbn").value.trim(),st="",ty=FT.filter(function(t){return t[0]===FBS.t})[0],loc="-";
+  for(var i=1;i<=5;i++)st+=i<=FBS.r?"★":"☆";
+  if(b){var r=rks(S.page);loc=b.n+" — صفحہ "+(S.page+1)+" / "+b.pages+(r.length?" — رکوع "+r.map(function(k){return k+1}).join(" / "):"")}
+  return"📩 Usman Notes فیڈ بیک\n━━━━━━━━━━━━\n"+ty[1]+" قسم: "+ty[0]+"\n⭐ ریٹنگ: "+st+" ("+FBS.r+"/5)\n👤 نام: "+(n||"نامعلوم")+"\n🎓 جماعت: "+(S.cls?S.cls+"ویں":"-")+"\n📖 مقام: "+loc+"\n━━━━━━━━━━━━\n✍ "+$("fbt").value.trim()}
+function fbUpd(){var r=FBS.r,L=["","بہت کمزور","کمزور","ٹھیک ہے","اچھی","بہت عمدہ"];
+  document.querySelectorAll("#fbst button").forEach(function(b){b.className=+b.dataset.st<=r?"on":""});
+  var rl=$("fbrl");if(rl)rl.textContent=r?L[r]+" ("+r+"/5)":"ستارے پر ٹیپ کر کے ریٹنگ دیں";
+  document.querySelectorAll("#fp [data-fbc]").forEach(function(b){b.classList.toggle("on",b.dataset.fbc===FBS.t)});
+  var tv=$("fbt"),ms=tv&&tv.value.trim(),miss=[];if(!r)miss.push("ریٹنگ");if(!FBS.t)miss.push("قسم");if(!ms)miss.push("پیغام");
+  document.querySelectorAll("#fp .fbs button").forEach(function(b){b.disabled=miss.length>0});
+  var h=$("fbm");if(h)h.textContent=miss.length?"بھیجنے کے لیے ضروری: "+miss.join("، "):"✓ سب تیار ہے، اب بھیجیں"}
+function fbPv(){var p=$("fbp");if(!p)return;if(FBS.img){var u=URL.createObjectURL(FBS.img);p.innerHTML='<div class="fbpv"><img src="'+u+'" alt=""><button data-fb="rmimg">✕ ہٹائیں</button></div>'}else p.innerHTML=""}
+function feedback(){FBS={r:0,t:"",img:null};var nm=(S.fbn||"").replace(/"/g,"&quot;");
+  fp.innerHTML='<div class="fh">'+BKB+'<b>💬 فیڈ بیک</b></div><div class="fb"><div class="fbh">آپ کی رائے ہمارے لیے بہت قیمتی ہے 🌿</div>'
+  +'<h4>⭐ ریٹنگ (لازمی)</h4><div class="stars" id="fbst">'+[1,2,3,4,5].map(function(i){return'<button data-st="'+i+'" aria-label="'+i+'">★</button>'}).join("")+'</div><div class="fbrl" id="fbrl"></div>'
+  +'<h4>آپ کیا بتانا چاہتے ہیں؟ (لازمی)</h4><div class="fbt">'+FT.map(function(t){return'<button class="'+t[2]+'" data-fbc="'+t[0]+'"><span>'+t[1]+'</span><br>'+t[0]+'</button>'}).join("")+'</div>'
+  +'<h4>آپ کا نام (اختیاری)</h4><input type="text" id="fbn" placeholder="اپنا نام لکھیں" autocomplete="off" value="'+nm+'">'
+  +'<h4>آپ کا پیغام (لازمی)</h4><textarea id="fbt" placeholder="یہاں تفصیل سے لکھیں…"></textarea>'
+  +'<h4>تصویر (اختیاری)</h4><label class="fbimg" for="fbi">📷 تصویر منتخب کریں</label><input type="file" id="fbi" accept="image/*" style="display:none"><div id="fbp"></div>'
+  +'<div class="fbs"><button class="wa" data-fb="wa">واٹس ایپ پر بھیجیں</button><button class="em" data-fb="mail">ای میل پر بھیجیں</button></div><div class="fbm" id="fbm"></div>'
+  +'<div class="fbn">جماعت، سورت، رکوع اور صفحہ نمبر خود بخود پیغام کے ساتھ جائے گا۔<br>تصویر ساتھ بھیجنے پر فون کی شیئر لسٹ کھلے گی، اس میں واٹس ایپ یا جی میل منتخب کریں۔</div></div>';
+  fp.className="on";fp.dataset.k="o";fbUpd()}
+function fbSend(k){
+  if(k==="rmimg"){FBS.img=null;var fi=$("fbi");if(fi)fi.value="";fbPv();return}
+  if(!FBS.r||!FBS.t||!$("fbt").value.trim())return;
+  var m=fbMsg(),sub="Usman Notes — "+FBS.t+" — "+FBS.r+"/5",ms=$("fbm");
+  if(FBS.img){try{var f=FBS.img;if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:sub,text:m}).catch(function(){});try{navigator.clipboard.writeText(k==="wa"?FB.wan:FB.mail)}catch(x){}if(ms)ms.textContent="شیئر لسٹ میں "+(k==="wa"?"واٹس ایپ":"جی میل")+" منتخب کریں۔ "+(k==="wa"?"نمبر":"ای میل")+" کاپی ہو چکی ہے۔";return}}catch(e){}
+    toast("اس فون پر تصویر ساتھ نہیں جا سکتی، صرف متن جا رہا ہے")}
+  if(k==="mail"){location.href="mailto:"+FB.mail+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(m);return}
+  window.open("https://wa.me/"+FB.wa+"?text="+encodeURIComponent(m))}
 $("bfb").onclick=feedback;
 var bar=$("bar"),li=0;bar.addEventListener("scroll",function(){var i=Math.round(Math.abs(bar.scrollLeft)/(bar.clientWidth/3));if(i!==li){li=i;tick()}});
 document.addEventListener("pointerdown",function(){try{AC().resume()}catch(e){}},{once:true,capture:true});
