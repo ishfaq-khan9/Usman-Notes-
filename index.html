@@ -139,7 +139,7 @@ body.night .stars button{color:#3b4a41}body.night .stars button.on{color:#f5b301
 .fbs button:disabled{opacity:.4;box-shadow:none;filter:grayscale(.4)}
 .fbm{text-align:center;color:var(--mut);font-size:15px;margin-top:10px;line-height:1.8}
 .fbn{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 20px;line-height:1.8}
-.ic i{background:none!important;font-size:38px;width:auto;height:56px;margin-bottom:0}
+.ic i{background:none!important;font-size:32px;width:auto;height:48px;margin-bottom:0}
 .ic.on i,.ic.gold i{background:none!important;color:inherit}
 .ic span{font-size:15px}
 .ic.on span{color:var(--acc);font-weight:700}
@@ -163,6 +163,33 @@ body.night .fbnote u{background:#0b3a2d;color:#e8efe9}
 .fbhd{background:linear-gradient(135deg,#0f5d46,#12957a);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;text-align:center;line-height:1.9}
 .fbhd b{display:block;font-size:22px;color:var(--gold)}
 .fbhd span{font-size:15px;opacity:.92}
+.sthd{background:linear-gradient(135deg,#0f5d46,#12957a 60%,#1fb58f);color:#fff;border-radius:20px;padding:16px;margin-bottom:14px;text-align:center;box-shadow:0 4px 14px rgba(15,93,70,.35)}
+.sthd i{font-style:normal;display:block;font-size:42px;line-height:1.3}
+.sthd b{display:block;font-size:24px;color:var(--gold);line-height:1.8}
+.sthd span{font-size:15px;opacity:.92}
+.stc{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:12px 14px 14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.stc h4{display:flex;align-items:center;margin:0 0 10px;font-size:18px;color:var(--ink)}
+.stc h4 s,.rw s{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;flex:none;color:#fff}
+.stc h4 s{width:36px;height:36px;font-size:20px;margin-left:10px}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px}
+.seg button{flex:1;font:inherit;font-size:16px;border:0;border-radius:11px;padding:9px 4px;background:none;color:var(--ink);line-height:1.7}
+.seg button.on{background:var(--acc);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.sws{display:flex;flex-wrap:wrap;margin-top:12px;align-items:center}
+.sws em{font-style:normal;font-size:15px;color:var(--mut);margin-left:12px}
+.sws button{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--rule);margin:0 0 4px 12px;padding:0}
+.sws button.on{box-shadow:0 0 0 3px var(--acc);transform:scale(1.12)}
+.rw{display:flex;align-items:center;width:100%;text-align:right;font:inherit;border:0;background:var(--bg);border-radius:14px;padding:10px 12px;margin-bottom:8px;color:var(--ink)}
+.rw:last-child{margin-bottom:0}
+.rw s{width:40px;height:40px;font-size:21px;margin-left:12px}
+.rw span{flex:1;font-size:17px;line-height:1.7}
+.rw small{display:block;font-size:13px;color:var(--mut);line-height:1.6}
+.rw:after{content:"\2039";font-size:28px;color:var(--mut);margin-right:4px}
+.rw:active{background:var(--rule)}
+.dls{color:var(--acc);font-size:14px;margin-top:8px;text-align:center;min-height:20px}
+.tip{display:flex;align-items:flex-start;font-size:15px;line-height:1.9;color:var(--ink);margin-bottom:6px}
+.tip s{text-decoration:none;font-size:18px;margin-left:10px;flex:none}
+.stft{text-align:center;color:var(--mut);font-size:13px;line-height:1.9;margin:6px 0 24px}
+.stft b{display:block;font:italic 16px Georgia,"Noto Serif",serif;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -307,11 +334,18 @@ async function dlAll(){var el=$("dls");if(location.protocol==="file:"||window.EM
   for(var i=0;i<u.length;i+=6){await Promise.all(u.slice(i,i+6).map(function(x){return fetch(x).then(function(r){if(!r.ok)bad++}).catch(function(){bad++}).then(function(){n++;if(el)el.textContent=n+" / "+u.length})}))}
   if(el)el.textContent=bad?("مکمل، مگر "+bad+" صفحات نہیں ملے"):"✓ تمام صفحات آف لائن محفوظ ہو گئے"}
 function setHTML(h,y){lock=false;close_();fp.innerHTML='<div class="fh">'+BKB+'<b>⚙ سیٹنگز</b></div><div class="fb">'+h+'</div>';fp.className="on";fp.dataset.k="o";fp.querySelector(".fb").scrollTop=y||0}
-function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").scrollTop:0,cs=["#d11a2a","#1456c8","#0b7a3b","#111111"];
-  setHTML("<h4>تھیم</h4>"+seg("night",[[false,"☀ دن"],[true,"🌙 رات (آنکھوں کے لیے آسان)"]])+"<h4>آوازیں (صفحہ پلٹنے اور ٹک ٹک)</h4>"+seg("snd",[[true,"آواز آن"],[false,"بند"]])+
-  "<h4>قلم</h4>"+seg("pt",[["pen","✏ قلم"],["hl","🖍 ہائی لائٹر"]])+'<div class="sg" style="margin-top:8px">'+cs.map(function(c){return'<button class="sw'+(S.pc===c?" on":"")+'" data-pc="'+c+'" style="background:'+c+'"></button>'}).join("")+"</div>"+
-  '<h4>اس صفحے کی لکھائی</h4><div class="sg"><button data-a="clr">🗑 قلم کی لکھائی مٹائیں</button></div><h4>مکمل اسکرین</h4><div class="sg"><button data-a="fs">⛶ مکمل اسکرین آن / آف</button></div>'+
-  '<h4>نصاب</h4><div class="sg"><button data-a="bk">📚 دوسری سورت / جماعت</button></div><h4>آف لائن</h4><div class="sg"><button data-a="dl">📥 تمام سورتیں آف لائن محفوظ کریں</button></div><div id="dls" style="color:var(--mut);font-size:14px;margin-top:6px"></div><div style="color:var(--mut);font-size:14px;margin-top:12px">ٹپس: دو انگلیوں سے زوم، دو بار ٹیپ سے زوم، بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں / دکھائیں۔</div><div style="color:var(--mut);font-size:13px;margin-top:10px">نسخہ 11 · بغیر کمپریشن + HD زوم (360 dpi)</div>',y)}
+function seg2(k,o){return'<div class="seg">'+o.map(function(a){return'<button data-s="'+k+'" data-v="'+a[0]+'"'+(String(S[k])===String(a[0])?' class="on"':"")+">"+a[1]+"</button>"}).join("")+"</div>"}
+function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").scrollTop:0,cs=["#d11a2a","#f57c00","#0b7a3b","#1456c8","#8e24aa","#111111"];
+  function c(ic,col,t,body){return'<div class="stc"><h4><s style="background:'+col+'">'+ic+'</s>'+t+'</h4>'+body+'</div>'}
+  function r(ic,col,t,d,a){return'<button class="rw" data-a="'+a+'"><s style="background:'+col+'">'+ic+'</s><span>'+t+'<small>'+d+'</small></span></button>'}
+  setHTML('<div class="sthd"><i>⚙️</i><b>سیٹنگز</b><span>ایپ کو اپنی پسند کے مطابق بنائیں</span></div>'
+  +c("🎨","#7e57c2","ظاہری شکل",seg2("night",[[false,"☀️ دن"],[true,"🌙 رات"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">رات کا موڈ آنکھوں کے لیے آسان ہے</div>')
+  +c("🔊","#f57c00","آوازیں",seg2("snd",[[true,"🔔 آن"],[false,"🔕 بند"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">صفحہ پلٹنے اور نیچے کی بار کی ٹک ٹک</div>')
+  +c("✏️","#d11a2a","قلم اور ہائی لائٹر",seg2("pt",[["pen","✏️ قلم"],["hl","🖍️ ہائی لائٹر"]])+'<div class="sws"><em>رنگ:</em>'+cs.map(function(x){return'<button data-pc="'+x+'"'+(S.pc===x?' class="on"':'')+' style="background:'+x+'"></button>'}).join("")+'</div>')
+  +c("⚡","#1e88e5","فوری کام",r("🗑️","#e53935","اس صفحے کی لکھائی مٹائیں","قلم سے کی گئی تحریر صاف ہو جائے گی","clr")+r("⛶","#00897b","مکمل اسکرین","آن یا آف کریں","fs"))
+  +c("📚","#0f7a5a","نصاب اور آف لائن",r("📖","#43a047","دوسری سورت یا جماعت","نصاب کی فہرست پر جائیں","bk")+r("📥","#3949ab","تمام سورتیں آف لائن محفوظ کریں","انٹرنیٹ کے بغیر پڑھنے کے لیے","dl")+'<div class="dls" id="dls"></div>')
+  +c("💡","#f9a825","مفید ٹپس",'<div class="tip"><s>🤏</s>دو انگلیوں سے زوم کریں</div><div class="tip"><s>👆</s>دو بار ٹیپ سے زوم ہوتا ہے</div><div class="tip"><s>📱</s>بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں یا دکھائیں</div>')
+  +'<div class="stft"><b>Usman Notes</b>نسخہ 11 · بغیر کمپریشن + HD زوم (360 dpi)<br>Developed by Ashfaq Khan</div>',y)}
 function noteSheet(i,x,y){var k=K(),n=i>-1?S.nt[k][i]:{t:""};
   open_("<h3>📝 نوٹ</h3><textarea id='nt' placeholder='یہاں نوٹ لکھیں…'>"+n.t+"</textarea><div class='sg'><button data-a='ns' data-i='"+i+"' data-x='"+(x||0)+"' data-y='"+(y||0)+"'>محفوظ کریں</button>"+(i>-1?"<button data-a='nd' data-i='"+i+"'>حذف</button>":"")+"</div>")}
 function srch(){var b=BK[S.book];if(!b){toast("پہلے سورت منتخب کریں");return}fp.innerHTML='<div class="fh">'+BKB+'<b>🔍 تلاش / صفحے پر جائیں</b></div><div style="padding:10px 12px 0;flex:none"><input type="text" id="q" placeholder="صفحہ، رکوع یا آیت نمبر لکھیں" autocomplete="off"></div><div class="fb"><div id="qr"></div><h4>بُک مارکس</h4><div id="bml"></div><div style="color:var(--mut);font-size:13px;margin-top:10px">نوٹ: صفحات تصویر کی شکل میں ہیں، اس لیے تلاش صفحہ، رکوع اور آیت کے نمبر سے ہوتی ہے۔</div></div>';fp.className="on";fp.dataset.k="o";bml();setTimeout(function(){$("q").focus()},150)}
