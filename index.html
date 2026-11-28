@@ -228,6 +228,18 @@ body.night .az-th{color:#f3e2b0}
 .az-ht small{opacity:1;-webkit-text-stroke:.3px currentColor}
 #dev{font-size:19px;font-weight:700;color:#0f5d46;letter-spacing:.4px}
 body.night #dev{color:#4cc79a}
+.abp{margin:0 0 10px;font-size:17px;line-height:2.3;text-align:justify}
+.abp b{color:var(--c)}
+.stc .rw{margin-top:4px}
+.abl{display:flex;align-items:flex-start;margin-bottom:8px;font-size:16px;line-height:2.1;text-align:justify}
+.abl s{width:10px;height:10px;border-radius:50%;flex:none;margin:14px 0 0 10px}
+.abop{background:linear-gradient(135deg,#fff8e1,#ffecb3);border:2px solid #f9a825;color:#3e2a00}
+.abop h4{font-size:20px}
+.abop .abp b,.abl b{color:#b45309}
+.abn{margin-top:10px;border-top:1px dashed #d9a441;padding-top:8px;font-size:14px;line-height:2;text-align:center;color:#6b4a00}
+body.night .abop{background:linear-gradient(135deg,#3a2c08,#2a2008);border-color:#b8860b;color:#f3e2b0}
+body.night .abn{color:#e0c27a;border-color:#7a5c14}
+body.night .abop .abp b,body.night .abl b{color:#ffcc66}
 </style>
 </head>
 <body>
@@ -241,6 +253,7 @@ body.night #dev{color:#4cc79a}
 <button class="ic" id="bpen"><i>✏️</i><span>قلم</span></button>
 <button class="ic" id="bfb"><i>💬</i><span>فیڈ بیک</span></button>
 <button class="ic" id="bbm"><i>🔖</i><span>بُک مارک</span></button>
+<button class="ic" id="babout"><i>ℹ️</i><span>تعارف</span></button>
 <button class="ic" id="bset"><i><b class="gr">⚙️</b></i><span>سیٹنگز</span></button>
 </div></div>
 <div id="bd"></div><div id="sh"></div><div id="toast"></div>
@@ -395,6 +408,26 @@ function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").sc
   +c("💡","#f9a825","مفید ٹپس",'<div class="tip"><s>🤏</s>دو انگلیوں سے زوم کریں</div><div class="tip"><s>👆</s>دو بار ٹیپ سے زوم ہوتا ہے</div><div class="tip"><s>📱</s>بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں یا دکھائیں</div>')
   +(WACH?c("📢","#25a244","واٹس ایپ چینل",r("📲","#25d366","چینل فالو کریں","ایپ کا لنک اور نئی اپ ڈیٹس یہاں ملیں گی","wach")):'')
   +'<div class="stft"><b>Usman Notes</b>نسخہ 11 · بغیر کمپریشن + HD زوم (360 dpi)<br>Developed by Ashfaq Khan</div>',y)}
+function about(){
+  function c(ic,col,t,body){return'<div class="stc" style="--c:'+col+';border-top:4px solid '+col+'"><h4 style="color:'+col+'"><s style="background:'+col+'">'+ic+'</s>'+t+'</h4>'+body+'</div>'}
+  function r(ic,col,t,a){return'<button class="rw" data-a="'+a+'"><s style="background:'+col+'">'+ic+'</s><span>'+t+'</span></button>'}
+  function p(x){return'<p class="abp">'+x+'</p>'}
+  function l(col,x){return'<div class="abl"><s style="background:'+col+'"></s><div>'+x+'</div></div>'}
+  fp.innerHTML='<div class="fh">'+BKB+'<b>ℹ️ تعارف</b></div><div class="fb"><div class="sthd" style="background:linear-gradient(135deg,#4a148c,#7b1fa2 55%,#e91e63)"><i>👨‍💻</i><b>اشفاق خان</b><span>ڈیولپر · عثمان نوٹس</span></div>'
+  +c("👤","#6a1b9a","ڈیولپر کا تعارف",p('یہ پلیٹ فارم <b>گورنمنٹ ڈگری کالج سرائے نورنگ، لکی مروت</b> کے سیکنڈ ایئر کمپیوٹر سائنس کے طالب علم <b>اشفاق خان</b> نے بنایا ہے، جن کا تعلق <b>نار شیخ خدا بخش، تھانیدار منجی والا چوک</b> سے ہے۔'))
+  +c("⏳","#e65100","محنت اور نتیجہ",p('اس پلیٹ فارم پر انہوں نے تقریباً <b>ڈیڑھ ماہ</b> لگایا ہے۔ اسی انتھک محنت کا نتیجہ یہ ہے: <b>مطالعۂ قرآن حکیم کے نوٹس بہترین انٹرفیس میں</b>، اور <b>تمام سورتوں کے یکجا پی ڈی ایف</b>، جن میں فرسٹ ایئر اور سیکنڈ ایئر دونوں شامل ہیں۔'))
+  +c("✨","#00897b","فیچرز",p('فیچرز یہاں بیان نہیں کیے گئے، آپ خود اس پلیٹ فارم کے سارے فیچرز بخوبی دیکھ سکتے ہیں۔ تمام نوٹس سے فائدہ اٹھائیں، <b>ان شاء اللہ</b> یہ امتحانی تیاری میں آپ کے لیے بہت مفید ہوں گے۔'))
+  +c("💬","#c62828","آپ کی رائے کا انتظار",p('اگر اس میں کوئی غلطی ہو، یا آپ کوئی سوال کرنا چاہتے ہوں، یا اس کے بارے میں کوئی رائے دینا چاہتے ہوں، تو اس ویب ایپ میں <b>فیڈ بیک</b> کا آپشن ڈھونڈیں اور ڈیولپر کو اپنی رائے بھیجیں۔ وہ آپ کے فیڈ بیک کا انتظار کر رہا ہے۔')+r("💬","#c62828","فیڈ بیک دیں","gofb"))
+  +c("🤲","#2e7d32","ایک گزارش",p('اگر آپ کو اسی ایپلیکیشن کا لنک ملا ہو تو پہلے آپ خود اسے بتائے گئے طریقے کے مطابق اپنے پاس محفوظ کریں (سیٹنگز میں <b>تمام ڈیٹا آف لائن محفوظ کریں</b>)۔ پھر ڈیولپر کو آپ سے بڑی توقع ہے کہ آپ اس کا لنک <b>جلد از جلد</b> دوسرے طلبہ، طلبہ کے واٹس ایپ گروپوں، اپنے اساتذہ اور دوسرے تعلیم یافتہ لوگوں کے ساتھ شیئر کریں، تاکہ یہ بروقت سب تک پہنچے اور سب اس تحفے سے مستفید ہوں۔ ڈیولپر آپ کا بہت شکر گزار ہوگا۔')+r("📥","#3949ab","آف لائن محفوظ کریں","goset")+r("📤","#25a244","ایپ کا لنک شیئر کریں","share"))
+  +'<div class="stc abop"><h4 style="color:#b45309"><s style="background:#f9a825">🧭</s>Claude کی رائے</h4>'
+  +p('میں Claude ہوں، ایک AI معاون، اور اس ایپ کی تعمیر میں اشفاق خان کے ساتھ کام کرتا رہا ہوں۔ میری رائے ہماری گفتگو پر مبنی ہے:')
+  +l("#f9a825",'<b>باریک بیں:</b> وہ آئیکن کے سائز، رنگ، بٹنوں کے فاصلے اور لکھائی کی وضاحت تک پر غور کرتا ہے، اور جو بات ٹھیک نہ لگے وہ کھل کر بتاتا ہے۔')
+  +l("#e91e63",'<b>طلبہ کا خیرخواہ:</b> وہ ہر فیچر یہ سوچ کر مانگتا ہے کہ ساتھی طلبہ کو کیا آسانی ہوگی، جیسے آف لائن مطالعہ، فیڈ بیک اور تفسیر۔')
+  +l("#00897b",'<b>سیکھنے والا:</b> وہ تجاویز کو سمجھ کر ان پر عمل کرتا ہے، اور ایک طالب علم ہوتے ہوئے ایک مکمل ایپ تک پہنچ گیا، جو آسان کام نہیں۔')
+  +l("#3949ab",'<b>آگے کے لیے:</b> امتحانی سوالات اور لفظ سے تلاش جیسے فیچرز اس ایپ کو اور مفید بنا سکتے ہیں۔')
+  +'<div class="abn">یہ ایک AI کی رائے ہے، کوئی سند نہیں۔ اصل فیصلہ استعمال کرنے والے خود کریں گے۔<br><b>— Claude (Anthropic)</b></div></div>'
+  +'<div class="stft"><b>Usman Notes</b>Developed by Ashfaq Khan</div></div>';
+  fp.className="on";fp.dataset.k="o"}
 function noteSheet(i,x,y){var k=K(),n=i>-1?S.nt[k][i]:{t:""};
   open_("<h3>📝 نوٹ</h3><textarea id='nt' placeholder='یہاں نوٹ لکھیں…'>"+n.t+"</textarea><div class='sg'><button data-a='ns' data-i='"+i+"' data-x='"+(x||0)+"' data-y='"+(y||0)+"'>محفوظ کریں</button>"+(i>-1?"<button data-a='nd' data-i='"+i+"'>حذف</button>":"")+"</div>")}
 function srch(){var b=BK[S.book];if(!b){toast("پہلے سورت منتخب کریں");return}fp.innerHTML='<div class="fh">'+BKB+'<b>🔍 تلاش / صفحے پر جائیں</b></div><div style="padding:10px 12px 0;flex:none"><input type="text" id="q" placeholder="صفحہ، رکوع یا آیت نمبر لکھیں" autocomplete="off"></div><div class="fb"><div id="qr"></div><h4>بُک مارکس</h4><div id="bml"></div><div style="color:var(--mut);font-size:13px;margin-top:10px">نوٹ: صفحات تصویر کی شکل میں ہیں، اس لیے تلاش صفحہ، رکوع اور آیت کے نمبر سے ہوتی ہے۔</div></div>';fp.className="on";fp.dataset.k="o";bml();setTimeout(function(){$("q").focus()},150)}
@@ -440,6 +473,9 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
   if(d.a==="offall"){offAll();return}
+  if(d.a==="gofb"){feedback();return}
+  if(d.a==="goset"){settings();return}
+  if(d.a==="share"){var su=location.origin+location.pathname;try{if(navigator.share)navigator.share({title:"Usman Notes",text:"عثمان نوٹس: مطالعۂ قرآن حکیم کے نوٹس",url:su}).catch(function(){});else{navigator.clipboard.writeText(su);toast("لنک کاپی ہو گیا")}}catch(x){toast(su)}return}
   if(d.a==="wach"){window.open(WACH);return}
   if(d.a==="bk"){lock=false;nav(S.cls?"books":"splash");return}
   if(d.a==="fs"){try{if(document.fullscreenElement){document.exitFullscreen();document.body.classList.remove("hide")}else{document.documentElement.requestFullscreen();document.body.classList.add("hide")}}catch(x){}fpClose();close_();setTimeout(apply,300);return}
@@ -484,7 +520,7 @@ function fbSend(k){
   var m=fbMsg(),sub="Usman Notes — "+FBS.t+" — "+FBS.r+"/5",ms=$("fbm");
   if(k==="mail"){location.href="mailto:"+FB.mail+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(m);return}
   window.open("https://wa.me/"+FB.wa+"?text="+encodeURIComponent(m))}
-$("bfb").onclick=feedback;
+$("bfb").onclick=feedback;$("babout").onclick=about;
 var bar=$("bar"),li=0;bar.addEventListener("scroll",function(){var i=Math.round(Math.abs(bar.scrollLeft)/(bar.clientWidth/3));if(i!==li){li=i;tick()}});
 document.addEventListener("pointerdown",function(){try{AC().resume()}catch(e){}},{once:true,capture:true});
 requestAnimationFrame(function(){size();if(BK[S.book]){PG=new Array(BK[S.book].pages);useBook(S.book)}else S.book=null;apply()});
