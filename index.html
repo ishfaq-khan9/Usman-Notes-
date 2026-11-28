@@ -221,6 +221,13 @@ body.night .az-th{background:linear-gradient(135deg,#3a2c08,#2a2008);color:#f3e2
 .az-nav button{font:inherit;font-size:17px;border:0;border-radius:14px;padding:10px 16px;color:#fff;background:linear-gradient(135deg,#0f7a5a,#12957a);box-shadow:0 3px 8px rgba(0,0,0,.18)}
 .az-dl{margin-bottom:12px;text-align:center}
 .az-dl button{font:inherit;font-size:17px;border:0;border-radius:14px;padding:10px 16px;color:#fff;background:linear-gradient(135deg,#3949ab,#5c6bc0);box-shadow:0 3px 8px rgba(0,0,0,.18);width:100%}
+.sws button{width:30px;height:30px;margin:0 0 0 9px}.sws{flex-wrap:nowrap}.sws em{margin-left:8px;white-space:nowrap}
+.az-tr,.az-wd em,.az-sc li,.az-ah span{color:var(--ink);-webkit-text-stroke:.4px currentColor}
+.az-th{color:#2a1a00;-webkit-text-stroke:.4px currentColor}
+body.night .az-th{color:#f3e2b0}
+.az-ht small{opacity:1;-webkit-text-stroke:.3px currentColor}
+#dev{font-size:19px;font-weight:700;color:#0f5d46;letter-spacing:.4px}
+body.night #dev{color:#4cc79a}
 </style>
 </head>
 <body>
@@ -358,60 +365,22 @@ function nav(v){var i=VS.indexOf(v);if((v==="reader"||v==="splash")&&i>-1)VS.len
 function goBack(){if(sh.className==="on"){if(!lock)close_();return true}if(fp.className==="on"&&fp.dataset.k!=="books"){fpClose();return true}if(VS.length>1){VS.pop();show(VS[VS.length-1]);return true}return false}
 function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.innerHTML='<div class="fh">'+BKB+'<b>'+(S.cls==="11"?"گیارہویں":"بارہویں")+' جماعت کا نصاب</b>'+(S.book?'':'')+'<button data-fa="cls">جماعت بدلیں</button></div><div class="fb">'+l.map(function(b){return'<button class="it" data-b="'+(b[2]||"")+'">'+b[0]+(b[2]?"":" 🔒")+"<small>"+b[1]+(b[2]?"":" · نوٹس جلد آئیں گے")+"</small></button>"}).join("")+"</div>";fp.className="on";fp.dataset.k="books"}
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
-// ---- ZIP save / restore ----
-var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-function crc32(u){var c=-1;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
-function pk(){return Uint8Array.from([].concat.apply([],arguments))}
-function u16(n){return[n&255,n>>8&255]}function u32(n){return[n&255,n>>8&255,n>>16&255,n>>>24&255]}
-function zNew(){return{p:[],c:[],s:0,cd:[],o:0,n:0}}
-function zPush(z,x,len){z.c.push(x);z.s+=len;z.o+=len;if(z.s>16e6){z.p.push(new Blob(z.c));z.c=[];z.s=0}}
-function zAdd(z,name,u){var nm=new TextEncoder().encode(name),crc=crc32(u),L=u.length,off=z.o;
-  zPush(z,pk(u32(0x04034b50),u16(20),u16(2048),u16(0),u16(0),u16(33),u32(crc),u32(L),u32(L),u16(nm.length),u16(0)),30);zPush(z,nm,nm.length);zPush(z,u,L);
-  z.cd.push(pk(u32(0x02014b50),u16(20),u16(20),u16(2048),u16(0),u16(0),u16(33),u32(crc),u32(L),u32(L),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off)),nm);z.n++}
-function zEnd(z){var cs=0,co=z.o;z.cd.forEach(function(x){zPush(z,x,x.length);cs+=x.length});zPush(z,pk(u32(0x06054b50),u16(0),u16(0),u16(z.n),u16(z.n),u32(cs),u32(co),u16(0)),22);if(z.c.length)z.p.push(new Blob(z.c));return new Blob(z.p,{type:"application/zip"})}
-var CN="usman-notes-v11",zBusy=false;
+// ---- Offline save (browser cache) ----
+var CN="usman-notes-v11",oBusy=false,WACH="";
 function zMsg(t){var e=$("dls");if(e)e.textContent=t}
 function zUrl(p){return new URL(p+(p.indexOf("books/")===0?QV:""),location.href).href}
-async function zipRun(kind){
-  if(zBusy)return;if(location.protocol==="file:"||window.EMB||!window.caches){zMsg("یہ سہولت صرف انٹرنیٹ والے ورژن میں ہے");return}
-  var L=[],ids=Object.keys(BK);
-  if(kind==="t")ids.forEach(function(id){L.push("data/tafsir/at/"+BK[id].s+".js")});
-  else ids.forEach(function(id){for(var i=0;i<BK[id].pages;i++)L.push("books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp")});
-  zBusy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  var z=zNew(),cch=await caches.open(CN),done=0,bad=0,mb=0;
-  try{
+async function offAll(){
+  if(oBusy)return;if(location.protocol==="file:"||window.EMB||!window.caches){zMsg("یہ سہولت صرف انٹرنیٹ والے ورژن میں ہے");return}
+  var L=[];Object.keys(BK).forEach(function(id){L.push("data/tafsir/at/"+BK[id].s+".js");for(var i=0;i<BK[id].pages;i++)L.push("books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp")});
+  oBusy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  var cch,done=0,bad=0;
+  try{cch=await caches.open(CN);
     for(var i=0;i<L.length;i+=6){
-      var got=await Promise.all(L.slice(i,i+6).map(function(p){return fetch(zUrl(p)).then(function(r){return r.ok?r.arrayBuffer():null}).catch(function(){return null})}));
-      for(var j=0;j<got.length;j++){var p=L[i+j],b=got[j];done++;
-        if(!b){bad++;continue}
-        zAdd(z,p,new Uint8Array(b));mb+=b.byteLength;
-        await cch.put(new Request(zUrl(p)),new Response(b,{headers:{"Content-Type":p.slice(-3)===".js"?"application/javascript":"image/webp"}}))}
-      zMsg(done+" / "+L.length+" · "+Math.round(mb/1048576)+" MB")}
-    if(!z.n){zMsg("کوئی فائل نہیں ملی");zBusy=false;return}
-    var blob=zEnd(z),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=kind==="t"?"UsmanNotes-Tafseer.zip":"UsmanNotes-Quran.zip";document.body.appendChild(a);a.click();
-    setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},120000);
-    zMsg("✓ زپ تیار ہو گئی، فائل مینیجر کے Downloads میں دیکھیں"+(bad?" (کچھ فائلیں نہیں ملیں: "+bad+")":""))
-  }catch(e){zMsg("زپ بنانے میں مسئلہ آیا، دوبارہ کوشش کریں")}
-  zBusy=false}
-async function zipIn(file){
-  if(zBusy||!file)return;if(!window.caches){zMsg("یہ براؤزر اسے سپورٹ نہیں کرتا");return}
-  zBusy=true;try{
-    var sz=file.size,dv=new DataView(await file.slice(Math.max(0,sz-22),sz).arrayBuffer());
-    if(sz<22||dv.getUint32(0,true)!==0x06054b50)throw 0;
-    var n=dv.getUint16(10,true),cs=dv.getUint32(12,true),co=dv.getUint32(16,true),cb=await file.slice(co,co+cs).arrayBuffer(),cv=new DataView(cb),p=0,E=[],td=new TextDecoder();
-    for(var i=0;i<n;i++){var nl=cv.getUint16(p+28,true);E.push([td.decode(new Uint8Array(cb,p+46,nl)),cv.getUint32(p+24,true),cv.getUint32(p+42,true)]);p+=46+nl+cv.getUint16(p+30,true)+cv.getUint16(p+32,true)}
-    var cch=await caches.open(CN),ok=0;
-    for(i=0;i<E.length;i++){var e=E[i];if(e[0].indexOf("books/")!==0&&e[0].indexOf("data/tafsir/")!==0)continue;
-      var h=new DataView(await file.slice(e[2],e[2]+30).arrayBuffer()),st=e[2]+30+h.getUint16(26,true)+h.getUint16(28,true);
-      await cch.put(new Request(zUrl(e[0])),new Response(file.slice(st,st+e[1]),{headers:{"Content-Type":e[0].slice(-3)===".js"?"application/javascript":"image/webp"}}));ok++;
-      if(i%10===0)zMsg("بحال ہو رہا ہے: "+(i+1)+" / "+E.length)}
-    zMsg("✓ "+ok+" فائلیں بحال ہو گئیں۔ ایپ دوبارہ کھولیں")
-  }catch(e){zMsg("یہ زپ فائل درست نہیں، عثمان نوٹس کی اپنی بنائی ہوئی زپ منتخب کریں")}
-  zBusy=false}
-async function dlAll(){var el=$("dls");if(location.protocol==="file:"||window.EMB||!navigator.serviceWorker){if(el)el.textContent="یہ ایپ پہلے ہی آف لائن چل رہی ہے";return}
-  var u=[];Object.keys(BK).forEach(function(id){for(var i=0;i<BK[id].pages;i++)u.push("books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp"+QV)});var n=0,bad=0;
-  for(var i=0;i<u.length;i+=6){await Promise.all(u.slice(i,i+6).map(function(x){return fetch(x).then(function(r){if(!r.ok)bad++}).catch(function(){bad++}).then(function(){n++;if(el)el.textContent=n+" / "+u.length})}))}
-  if(el)el.textContent=bad?("مکمل، مگر "+bad+" صفحات نہیں ملے"):"✓ تمام صفحات آف لائن محفوظ ہو گئے"}
+      await Promise.all(L.slice(i,i+6).map(async function(p){var u=zUrl(p);try{if(!(await cch.match(u))){var r=await fetch(u);if(r.ok)await cch.put(u,r);else bad++}}catch(e){bad++}done++}));
+      zMsg(done+" / "+L.length)}
+    zMsg(bad?("مکمل، مگر "+bad+" فائلیں نہیں ملیں، دوبارہ بٹن دبائیں"):"✓ تمام ڈیٹا آف لائن محفوظ ہو گیا")
+  }catch(e){zMsg("محفوظ کرنے میں مسئلہ آیا، دوبارہ کوشش کریں")}
+  oBusy=false}
 function setHTML(h,y){lock=false;close_();fp.innerHTML='<div class="fh">'+BKB+'<b>⚙ سیٹنگز</b></div><div class="fb">'+h+'</div>';fp.className="on";fp.dataset.k="o";fp.querySelector(".fb").scrollTop=y||0}
 function seg2(k,o){return'<div class="seg">'+o.map(function(a){return'<button data-s="'+k+'" data-v="'+a[0]+'"'+(String(S[k])===String(a[0])?' class="on"':"")+">"+a[1]+"</button>"}).join("")+"</div>"}
 function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").scrollTop:0,cs=["#d11a2a","#f57c00","#0b7a3b","#1456c8","#8e24aa","#111111"];
@@ -422,8 +391,9 @@ function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").sc
   +c("🔊","#f57c00","آوازیں",seg2("snd",[[true,"🔔 آن"],[false,"🔕 بند"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">صفحہ پلٹنے اور نیچے کی بار کی ٹک ٹک</div>')
   +c("✏️","#d11a2a","قلم اور ہائی لائٹر",seg2("pt",[["pen","✏️ قلم"],["hl","🖍️ ہائی لائٹر"]])+'<div class="sws"><em>رنگ:</em>'+cs.map(function(x){return'<button data-pc="'+x+'"'+(S.pc===x?' class="on"':'')+' style="background:'+x+'"></button>'}).join("")+'</div>')
   +c("⚡","#1e88e5","فوری کام",r("🗑️","#e53935","اس صفحے کی لکھائی مٹائیں","قلم سے کی گئی تحریر صاف ہو جائے گی","clr")+r("⛶","#00897b","مکمل اسکرین","آن یا آف کریں","fs"))
-  +c("📚","#0f7a5a","نصاب اور آف لائن",r("📖","#43a047","دوسری سورت یا جماعت","نصاب کی فہرست پر جائیں","bk")+r("📥","#3949ab","تمام سورتیں زپ میں محفوظ کریں","ایک ساتھ، آف لائن اور Downloads میں زپ فائل","zipall")+r("📂","#6d4c41","زپ سے بحال کریں","اگر ایپ کا ڈیٹا مٹ جائے تو اپنی زپ منتخب کریں","zipin")+'<div class="dls" id="dls"></div><input type="file" id="zipf" accept=".zip,application/zip" style="display:none">')
+  +c("📚","#0f7a5a","نصاب اور آف لائن",r("📖","#43a047","دوسری سورت یا جماعت","نصاب کی فہرست پر جائیں","bk")+r("📥","#3949ab","تمام ڈیٹا آف لائن محفوظ کریں","ایک بار دبائیں، پھر انٹرنیٹ کے بغیر پڑھیں","offall")+'<div class="dls" id="dls"></div><div style="color:var(--mut);font-size:13px;margin-top:6px;text-align:center">اگر براؤزر کا ڈیٹا صاف ہو جائے تو یہی بٹن دوبارہ دبائیں</div>')
   +c("💡","#f9a825","مفید ٹپس",'<div class="tip"><s>🤏</s>دو انگلیوں سے زوم کریں</div><div class="tip"><s>👆</s>دو بار ٹیپ سے زوم ہوتا ہے</div><div class="tip"><s>📱</s>بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں یا دکھائیں</div>')
+  +(WACH?c("📢","#25a244","واٹس ایپ چینل",r("📲","#25d366","چینل فالو کریں","ایپ کا لنک اور نئی اپ ڈیٹس یہاں ملیں گی","wach")):'')
   +'<div class="stft"><b>Usman Notes</b>نسخہ 11 · بغیر کمپریشن + HD زوم (360 dpi)<br>Developed by Ashfaq Khan</div>',y)}
 function noteSheet(i,x,y){var k=K(),n=i>-1?S.nt[k][i]:{t:""};
   open_("<h3>📝 نوٹ</h3><textarea id='nt' placeholder='یہاں نوٹ لکھیں…'>"+n.t+"</textarea><div class='sg'><button data-a='ns' data-i='"+i+"' data-x='"+(x||0)+"' data-y='"+(y||0)+"'>محفوظ کریں</button>"+(i>-1?"<button data-a='nd' data-i='"+i+"'>حذف</button>":"")+"</div>")}
@@ -452,7 +422,7 @@ function azHTML(r,k,a,b){var bk=BK[S.book],h='<div class="az-hero"><div class="a
   return h}
 function tfShow(k){var a=AYS[k],b=AYS[k+1]-1,n=ST.length,z=S.tfz||1,bk=BK[S.book];
   lock=false;close_();
-  fp.innerHTML='<div class="fh">'+BKB+'<b>📖 آسان ترجمۂ قرآن</b><button data-z="-">A−</button><button data-z="+">A+</button></div><div class="fb tfx az" style="--tz:'+z+'"><div class="az-dl"><button data-a="zipt">📥 تفسیر کی زپ فائل محفوظ کریں</button><div class="dls" id="dls"></div></div><div id="tfc"><p style="color:var(--mut)">…</p></div></div>';fp.className="on";fp.dataset.k="o";
+  fp.innerHTML='<div class="fh">'+BKB+'<b>📖 آسان ترجمۂ قرآن</b><button data-z="-">A−</button><button data-z="+">A+</button></div><div class="fb tfx az" style="--tz:'+z+'"><div id="tfc"><p style="color:var(--mut)">…</p></div></div>';fp.className="on";fp.dataset.k="o";
   loadTF("at",bk.s,function(d){var r=d&&d[k+1],e=$("tfc");if(!e)return;
     e.innerHTML=(r?azHTML(r,k,a,b):'<div class="az-th"><b>ℹ️ اطلاع</b>یہ ترجمہ ابھی ایپ میں شامل نہیں ہوا۔ رکوع '+an(k+1)+' (آیات '+an(a)+'–'+an(b)+') جلد شامل کیا جائے گا۔</div>')+'<div class="az-nav">'+(k>0?'<button data-tk="'+(k-1)+'">▶ پچھلا رکوع</button>':'<span></span>')+(k<n-1?'<button data-tk="'+(k+1)+'">اگلا رکوع ◀</button>':'<span></span>')+'</div>'})}
 var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
@@ -469,17 +439,14 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.st!==undefined){FBS.r=+d.st;fbUpd();return}
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
-  if(d.a==="zipall"){zipRun("a");return}
-  if(d.a==="zipt"){zipRun("t");return}
-  if(d.a==="zipin"){var zf=$("zipf");if(zf)zf.click();return}
-  if(d.a==="dl"){dlAll();return}
+  if(d.a==="offall"){offAll();return}
+  if(d.a==="wach"){window.open(WACH);return}
   if(d.a==="bk"){lock=false;nav(S.cls?"books":"splash");return}
   if(d.a==="fs"){try{if(document.fullscreenElement){document.exitFullscreen();document.body.classList.remove("hide")}else{document.documentElement.requestFullscreen();document.body.classList.add("hide")}}catch(x){}fpClose();close_();setTimeout(apply,300);return}
   if(d.a==="ns"){var tv=$("nt").value.trim(),k=K(),i=+d.i;if(!tv){if(i>-1)S.nt[k].splice(i,1)}else if(i>-1)S.nt[k][i].t=tv;else(S.nt[k]=S.nt[k]||[]).push({x:+d.x,y:+d.y,t:tv});apply();close_();return}
   if(d.a==="nd"){S.nt[K()].splice(+d.i,1);apply();close_()}};
 sh.addEventListener("click",onAct);fp.addEventListener("click",onAct);$("splash").addEventListener("click",onAct);
 fp.addEventListener("input",function(e){var i=e.target.id;if(i==="q")res(e.target.value.trim());else if(i==="fbn"){S.fbn=e.target.value;sv()}else if(i==="fbt")fbUpd()});
-fp.addEventListener("change",function(e){if(e.target.id==="zipf"){var f=e.target.files&&e.target.files[0];zipIn(f);e.target.value=""}});
 $("bset").onclick=function(){settings()};$("bbk").onclick=function(){nav(S.cls?"books":"splash")};$("hb").onclick=goBack;
 $("bsr").onclick=srch;$("btf").onclick=function(){S.book?tfOpen():toast("پہلے سورت منتخب کریں")};
 $("bpen").onclick=function(){mode=mode==="pen"?"":"pen";apply();if(mode)toast("قلم آن — اب صفحے پر لکھیں")};
