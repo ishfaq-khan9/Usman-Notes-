@@ -190,6 +190,35 @@ body.night .fbnote u{background:#0b3a2d;color:#e8efe9}
 .tip s{text-decoration:none;font-size:18px;margin-left:10px;flex:none}
 .stft{text-align:center;color:var(--mut);font-size:13px;line-height:1.9;margin:6px 0 24px}
 .stft b{display:block;font:italic 16px Georgia,"Noto Serif",serif;color:var(--acc)}
+.az-hero{display:flex;align-items:center;background:linear-gradient(135deg,#0f5d46,#12957a 60%,#1fb58f);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,93,70,.35)}
+.az-n{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid var(--gold);color:var(--gold);font:700 24px system-ui;display:flex;align-items:center;justify-content:center;flex:none;margin-left:14px}
+.az-ht{flex:1;min-width:0}.az-ht small{display:block;opacity:.92;font-size:14px}
+.az-ht h2{margin:0;font-size:calc(21px*var(--tz,1));font-weight:400;line-height:2}
+.az-ht span{font-size:13px;color:var(--gold)}
+.az-sec{font-size:19px;color:var(--acc);margin:14px 0 8px;font-weight:700}
+.az-ay{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:10px 12px 12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.az-ah{display:flex;align-items:center;margin-bottom:6px}
+.az-ah s{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;text-decoration:none;font:600 13px system-ui;display:flex;align-items:center;justify-content:center;margin-left:8px}
+.az-ah span{font-size:14px;color:var(--mut)}
+.az-ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Scheherazade",serif;font-size:calc(28px*var(--tz,1));line-height:2.2;text-align:right;background:linear-gradient(135deg,#fffbe8,#fdf3cf);color:#1b1b1b;border-radius:14px;padding:6px 14px;border:1px solid #ecd98a}
+body.night .az-ar{background:#1c2620;color:#f1e9c9;border-color:#3a4a3f}
+.az-wd{display:flex;flex-wrap:wrap;direction:rtl;margin-top:10px}
+.az-wd i{font-style:normal;border:1px solid;border-radius:10px;padding:1px 9px 4px;margin:0 0 6px 6px;text-align:center}
+.az-wd b{display:block;font-weight:400;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:calc(20px*var(--tz,1));line-height:1.8}
+.az-wd em{display:block;font-style:normal;font-size:calc(15px*var(--tz,1));line-height:1.8;color:var(--mut)}
+.az-tr{margin-top:6px;border-right:4px solid var(--acc);background:rgba(15,122,90,.1);border-radius:12px;padding:6px 12px 8px;font-size:calc(18px*var(--tz,1));line-height:2.3;text-align:justify}
+.az-tr b{display:block;color:var(--acc);font-size:15px;line-height:1.9}
+.az-th{background:linear-gradient(135deg,#fff4d6,#ffe3a3);color:#4a3300;border:2px solid #e5a21a;border-radius:16px;padding:8px 16px 12px;margin-bottom:12px;font-size:calc(19px*var(--tz,1));line-height:2.3;text-align:justify}
+.az-th b{display:block;font-size:20px;color:#b45309;line-height:1.9}
+body.night .az-th{background:linear-gradient(135deg,#3a2c08,#2a2008);color:#f3e2b0;border-color:#b8860b}
+.az-sc{border:1.5px solid;border-radius:16px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.az-sc h3{margin:0;color:#fff;font-size:calc(20px*var(--tz,1));font-weight:400;padding:2px 12px 6px;display:flex;align-items:center;line-height:2.1}
+.az-sc h3 s{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.25);text-decoration:none;display:flex;align-items:center;justify-content:center;font:600 15px system-ui;margin-left:10px;flex:none}
+.az-sc ul{list-style:none;margin:0;padding:6px 12px 8px}
+.az-sc li{font-size:calc(19px*var(--tz,1));line-height:2.4;padding:0 4px;text-align:justify}
+.az-sc li:before{content:"•";margin-left:8px;opacity:.6}
+.az-nav{display:flex;justify-content:space-between;margin:14px 0 24px}
+.az-nav button{font:inherit;font-size:17px;border:0;border-radius:14px;padding:10px 16px;color:#fff;background:linear-gradient(135deg,#0f7a5a,#12957a);box-shadow:0 3px 8px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -214,9 +243,7 @@ var NST=[2,5,9,12,15,19,23,26,29,32,35,39,41,44,46,48,51,54,56,59,62,65,67,70],
 NAYS=[1,11,15,23,29,34,43,51,58,71,77,88,92,97,101,105,114,123,127,135,142,148,153,163,177],
 NRT=["تقویٰ، رشتوں کا احترام، یتیموں اور عورتوں کے مالی حقوق","احکامِ وراثت","بے حیائی کی سزا، توبہ اور عورتوں کے حقوق","محرماتِ نکاح، مہر اور اللہ کی رحمت","مال و جان کی حرمت، کبیرہ گناہ، فضیلتیں اور حقوق","خاندانی نظام، حقوق العباد، بخل و ریاکاری اور قیامت","نماز کے آداب، تیمم، اہلِ کتاب کی کجی اور شرک","اہلِ کتاب کی خامیاں، جہنم کا عذاب اور جنت کا انعام","امانت، عدل، اطاعتِ رسول اور منافقین کا طرزِ عمل","دفاع و جہاد کی تیاری اور مظلوموں کی مدد","جہاد کا حکم، رسول کی اطاعت، افواہ، سفارش اور سلام","منافقین اور دشمن گروہوں کے ساتھ معاملے کے اصول","قتلِ خطا، قتلِ عمد، تحقیق کا اصول اور مجاہدین کی فضیلت","ہجرت کے احکام","سفر کی نماز (قصر)، صلاۃ الخوف اور ذکرِ الٰہی","عدل کا قیام، خائنوں کی حمایت کی ممانعت اور توبہ","بری سرگوشی، رسول کی مخالفت، شرک اور شیطان کے ہتھکنڈے","عمل کا اصول، مرد و عورت میں برابری اور دینِ ابراہیمی","عورتوں کے حقوق، صلح، عدل اور تقویٰ","عدل کی گواہی، ایمان کے ارکان اور منافقین کا رویہ","منافقین کی نماز، کافروں کی دوستی کی ممانعت اور توبہ","بری بات کا اظہار، معافی اور رسولوں پر ایمان","بنی اسرائیل کے جرائم اور حضرت عیسیٰ کا بیان","وحیِ الٰہی، توحید، عیسائیت کی اصلاح اور کلالہ"],
 BK={baqarah:{n:"البقرہ",s:2,pages:97,endp:97,ST:[4, 6, 9, 11, 13, 15, 17, 19, 21, 24, 26, 29, 31, 33, 35, 37, 39, 41, 43, 46, 48, 50, 52, 55, 57, 60, 62, 65, 68, 70, 72, 74, 76, 78, 81, 83, 85, 87, 90, 92],AYS:[1, 8, 21, 30, 40, 47, 60, 62, 72, 83, 87, 97, 104, 113, 122, 130, 142, 148, 153, 164, 168, 177, 183, 189, 197, 211, 217, 222, 229, 232, 236, 243, 249, 254, 258, 261, 267, 274, 282, 284, 287],RT:[]},imran:{n:"آلِ عمران",s:3,pages:46,endp:46,ST:[3, 5, 7, 9, 11, 14, 16, 18, 20, 22, 24, 26, 29, 31, 33, 35, 37, 39, 41, 43],AYS:[1, 10, 21, 31, 42, 55, 64, 72, 81, 92, 102, 110, 121, 130, 144, 149, 156, 173, 181, 188, 201],RT:[]},anfal:{n:"الانفال",s:8,pages:23,endp:23,ST:[2, 4, 6, 8, 11, 13, 15, 17, 19, 21],AYS:[1, 11, 20, 29, 38, 45, 49, 59, 65, 70, 76],RT:[]},tawbah:{n:"التوبہ",s:9,pages:37,endp:37,ST:[2, 4, 6, 8, 10, 12, 14, 17, 19, 21, 23, 25, 27, 30, 33, 35],AYS:[1, 7, 17, 25, 30, 38, 43, 60, 67, 73, 81, 90, 100, 111, 119, 123, 130],RT:[]},nisa:{n:"النساء",s:4,pages:76,endp:76,ST:[2, 5, 9, 12, 15, 19, 23, 26, 29, 32, 35, 39, 41, 44, 46, 48, 51, 54, 56, 59, 62, 65, 67, 70],AYS:[1, 11, 15, 23, 29, 34, 43, 51, 58, 71, 77, 88, 92, 97, 101, 105, 114, 123, 127, 135, 142, 148, 153, 163, 177],RT:NRT},maidah:{n:"المائدۃ",s:5,pages:74,endp:74,ST:[2, 7, 11, 15, 19, 24, 28, 33, 37, 42, 46, 50, 54, 59, 63, 67],AYS:[1, 6, 12, 20, 27, 35, 41, 51, 57, 67, 78, 82, 87, 94, 101, 109, 121],RT:[]},nur:{n:"النور",s:24,pages:22,endp:22,ST:[2, 4, 6, 8, 11, 13, 15, 17, 20],AYS:[1, 11, 21, 27, 35, 41, 51, 58, 62, 65],RT:[]},ahzab:{n:"الاحزاب",s:33,pages:28,endp:28,ST:[2, 5, 8, 11, 13, 16, 18, 21, 23],AYS:[1, 9, 21, 28, 36, 41, 49, 53, 59, 74],RT:[]},mumtahina:{n:"الممتحنہ",s:60,pages:12,endp:12,ST:[2, 6],AYS:[1, 10, 14],RT:[]},fath:{n:"الفتح",s:48,pages:16,endp:16,ST:[2, 6, 9, 13],AYS:[1, 11, 18, 27, 30],RT:[]},hujurat:{n:"الحجرات",s:49,pages:10,endp:10,ST:[2, 6],AYS:[1, 11, 19],RT:[]},hadid:{n:"الحدید",s:57,pages:15,endp:15,ST:[2, 5, 8, 11],AYS:[1, 7, 12, 20, 30],RT:[]},mujadila:{n:"المجادلہ",s:58,pages:13,endp:13,ST:[2, 6, 10],AYS:[1, 7, 14, 23],RT:[]},saff:{n:"الصف",s:61,pages:11,endp:11,ST:[2, 7],AYS:[1, 10, 15],RT:[]},jumuah:{n:"الجمعہ",s:62,pages:12,endp:12,ST:[2, 7],AYS:[1, 9, 12],RT:[]},munafiqoon:{n:"المنافقون",s:63,pages:11,endp:11,ST:[2, 7],AYS:[1, 9, 12],RT:[]},taghabun:{n:"التغابن",s:64,pages:13,endp:13,ST:[2, 7],AYS:[1, 11, 19],RT:[]},talaq:{n:"الطلاق",s:65,pages:13,endp:13,ST:[2, 8],AYS:[1, 8, 13],RT:[]},tahrim:{n:"التحریم",s:66,pages:13,endp:13,ST:[2, 7],AYS:[1, 8, 13],RT:[]}},
-SY={11:[["البقرہ","رکوع 1–40 · آیات 1–286 · 97 صفحات","baqarah"],["آلِ عمران","رکوع 1–20 · آیات 1–200 · 46 صفحات","imran"],["الانفال","رکوع 1–10 · آیات 1–75 · 23 صفحات","anfal"],["التوبہ","رکوع 1–16 · آیات 1–129 · 37 صفحات","tawbah"]],12:[["النساء","رکوع 1–24 · آیات 1–176 · 76 صفحات","nisa"],["المائدۃ","رکوع 1–16 · آیات 1–120 · 74 صفحات","maidah"],["النور","رکوع 1–9 · آیات 1–64 · 22 صفحات","nur"],["الاحزاب","رکوع 1–9 · آیات 1–73 · 28 صفحات","ahzab"],["الممتحنہ","رکوع 1–2 · آیات 1–13 · 12 صفحات","mumtahina"],["الفتح","رکوع 1–4 · آیات 1–29 · 16 صفحات","fath"],["الحجرات","رکوع 1–2 · آیات 1–18 · 10 صفحات","hujurat"],["الحدید","رکوع 1–4 · آیات 1–29 · 15 صفحات","hadid"],["المجادلہ","رکوع 1–3 · آیات 1–22 · 13 صفحات","mujadila"],["الصف","رکوع 1–2 · آیات 1–14 · 11 صفحات","saff"],["الجمعہ","رکوع 1–2 · آیات 1–11 · 12 صفحات","jumuah"],["المنافقون","رکوع 1–2 · آیات 1–11 · 11 صفحات","munafiqoon"],["التغابن","رکوع 1–2 · آیات 1–18 · 13 صفحات","taghabun"],["الطلاق","رکوع 1–2 · آیات 1–12 · 13 صفحات","talaq"],["التحریم","رکوع 1–2 · آیات 1–12 · 13 صفحات","tahrim"]]},
-SLUG={ik:"ur-tafseer-ibn-e-kaseer",at:"ur-asan-tarjuma-e-quran",mq:"ur-maarif-ul-quran"},
-SRC={ik:"تفسیر ابنِ کثیر",at:"آسان ترجمۂ قرآن",mq:"معارف القرآن"};
+SY={11:[["البقرہ","رکوع 1–40 · آیات 1–286 · 97 صفحات","baqarah"],["آلِ عمران","رکوع 1–20 · آیات 1–200 · 46 صفحات","imran"],["الانفال","رکوع 1–10 · آیات 1–75 · 23 صفحات","anfal"],["التوبہ","رکوع 1–16 · آیات 1–129 · 37 صفحات","tawbah"]],12:[["النساء","رکوع 1–24 · آیات 1–176 · 76 صفحات","nisa"],["المائدۃ","رکوع 1–16 · آیات 1–120 · 74 صفحات","maidah"],["النور","رکوع 1–9 · آیات 1–64 · 22 صفحات","nur"],["الاحزاب","رکوع 1–9 · آیات 1–73 · 28 صفحات","ahzab"],["الممتحنہ","رکوع 1–2 · آیات 1–13 · 12 صفحات","mumtahina"],["الفتح","رکوع 1–4 · آیات 1–29 · 16 صفحات","fath"],["الحجرات","رکوع 1–2 · آیات 1–18 · 10 صفحات","hujurat"],["الحدید","رکوع 1–4 · آیات 1–29 · 15 صفحات","hadid"],["المجادلہ","رکوع 1–3 · آیات 1–22 · 13 صفحات","mujadila"],["الصف","رکوع 1–2 · آیات 1–14 · 11 صفحات","saff"],["الجمعہ","رکوع 1–2 · آیات 1–11 · 12 صفحات","jumuah"],["المنافقون","رکوع 1–2 · آیات 1–11 · 11 صفحات","munafiqoon"],["التغابن","رکوع 1–2 · آیات 1–18 · 13 صفحات","taghabun"],["الطلاق","رکوع 1–2 · آیات 1–12 · 13 صفحات","talaq"],["التحریم","رکوع 1–2 · آیات 1–12 · 13 صفحات","tahrim"]]};
 var ARW='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',BKB='<button class="bk" data-fa="x" aria-label="Back">'+ARW+'</button>',VS=["splash"];
 var ST=[],AYS=[],RT=[];function useBook(id){var b=BK[id];ST=b.ST;AYS=b.AYS;RT=b.RT}
 var S={cls:null,book:null,page:0,night:false,snd:true,pt:"pen",pc:"#d11a2a",pos:{},bm:{},ink:{},nt:{}},PG=[],busy=false,W=300,H=420,z=1,tx=0,ty=0,lock=false,mode="";
@@ -358,20 +385,24 @@ function res(q){var o=[],b=BK[S.book];
   $("qr").innerHTML=o.map(function(a){return'<button class="it" data-p="'+a[0]+'">'+a[1]+"</button>"}).join("")}
 // ---- Tafseer popup (per ruku, 3 sources) ----
 function tfOpen(){var r=rks(S.page);if(!r.length){toast("اس صفحے پر رکوع کی تفسیر نہیں");return}
-  if(r.length===1)tfMenu(r[0]);else open_("<h3>📖 کون سا رکوع؟</h3>"+r.map(function(k){return'<button class="it" data-rk="'+k+'">رکوع '+(k+1)+"<small>"+(RT[k]||"")+"</small></button>"}).join(""))}
-function tfMenu(k){fpClose();open_("<h3>📖 رکوع "+an(k+1)+" کی تفسیر</h3><div style='color:var(--mut)'>آیات "+an(AYS[k])+" تا "+an(AYS[k+1]-1)+" · "+(RT[k]||"")+"</div><h4>تفسیر منتخب کریں</h4>"+["ik","at","mq"].map(function(s){return'<button class="it big" data-src="'+s+'" data-rk="'+k+'">'+SRC[s]+"</button>"}).join(""))}
+  if(r.length===1)tfShow(r[0]);else open_("<h3>📖 کون سا رکوع؟</h3>"+r.map(function(k){return'<button class="it" data-rk="'+k+'">رکوع '+(k+1)+"<small>"+(RT[k]||"")+"</small></button>"}).join(""))}
 var TF=window.TF||(window.TF={});
 function loadTF(s,sn,cb){var key=s+":"+sn;if(TF[key]){cb(TF[key]);return}var el=document.createElement("script");el.src="data/tafsir/"+s+"/"+sn+".js";el.onload=function(){cb(TF[key]||null)};el.onerror=function(){cb(null)};document.head.appendChild(el)}
-var TC={at:["#12776a","#e4f3f0"],ik:["#3a56b8","#e9edfb"],mq:["#b4540a","#fdeee0"]};
-function tfHTML(r,s,k,a,b){var c=TC[s],h='<div class="tfb" style="background:'+c[0]+'"><h2>رکوع '+an(k+1)+' — '+r.t+'</h2><p>'+SRC[s]+' · آیات '+an(a)+' تا '+an(b)+'</p></div>';
-  if(r.ay)h+='<div class="tay" style="border-color:'+c[0]+'">'+r.ay.map(function(x){var q='<div class="tar"><div class="tr1"><s style="background:'+c[0]+'">'+x[0]+'</s><span class="ara">'+x[1]+'</span></div>';if(x[2])q+='<div class="tlz">'+x[2].map(function(w){return'<i><b>'+w[0]+'</b><em>'+w[1]+'</em></i>'}).join('')+'</div>';if(x[3])q+='<p class="tmh"><b style="color:'+c[0]+'">با محاورہ ترجمہ:</b> '+x[3]+'</p>';return q+'</div>'}).join('')+'</div>';
-  if(r.th)h+='<div class="tth" style="border-color:'+c[0]+';background:'+c[1]+'"><b style="color:'+c[0]+'">مرکزی مضمون:</b> '+r.th+'</div>';
-  (r.sec||[]).forEach(function(x,i){h+='<div class="tsc" style="border-color:'+c[0]+'"><h3 style="background:'+c[1]+';color:'+c[0]+'"><s style="background:'+c[0]+'">'+an(i+1)+'</s>'+x.h+'</h3><ul>'+x.p.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul></div>'});
-  if(r.ls&&r.ls.length)h+='<div class="tsc" style="border-color:'+c[0]+'"><h3 style="background:'+c[0]+';color:#fff">اسباق</h3><ul>'+r.ls.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul></div>';
+var AZP=["#12776a","#3a56b8","#b4540a","#8e24aa","#c62828","#2e7d32"];
+function azHTML(r,k,a,b){var bk=BK[S.book],h='<div class="az-hero"><div class="az-n">'+an(k+1)+'</div><div class="az-ht"><small>'+bk.n+' · رکوع '+an(k+1)+'</small><h2>'+r.t+'</h2><span>آیات '+an(a)+' تا '+an(b)+'</span></div></div>';
+  if(r.ay&&r.ay.length){h+='<div class="az-sec">📖 آیات اور ترجمہ</div>';
+    r.ay.forEach(function(x){h+='<div class="az-ay"><div class="az-ah"><s>'+x[0]+'</s><span>آیت '+x[0]+'</span></div><div class="az-ar">'+x[1]+'</div>';
+      if(x[2]&&x[2].length)h+='<div class="az-wd">'+x[2].map(function(w,i){var c=AZP[i%6];return'<i style="border-color:'+c+'66;background:'+c+'14"><b>'+w[0]+'</b><em>'+w[1]+'</em></i>'}).join('')+'</div>';
+      if(x[3])h+='<div class="az-tr"><b>✨ با محاورہ ترجمہ</b>'+x[3]+'</div>';h+='</div>'})}
+  if(r.th)h+='<div class="az-th"><b>💎 مرکزی مضمون</b>'+r.th+'</div>';
+  (r.sec||[]).forEach(function(x,i){var c=AZP[i%6];h+='<div class="az-sc" style="border-color:'+c+'"><h3 style="background:'+c+'"><s>'+an(i+1)+'</s>'+x.h+'</h3><ul>'+x.p.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul></div>'});
+  if(r.ls&&r.ls.length)h+='<div class="az-sc" style="border-color:#2e7d32"><h3 style="background:#2e7d32"><s>✓</s>اسباق</h3><ul>'+r.ls.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul></div>';
   return h}
-function tfShow(k,s){var a=AYS[k],b=AYS[k+1]-1;
-  lock=false;close_();fp.innerHTML='<div class="fh">'+BKB+'<b>'+SRC[s]+'</b></div><div class="fb tfx"><div class="sg" style="margin:0 0 8px"><button data-rk="'+k+'">⟵ دوسری تفسیر</button></div><div id="tfc"><p style="color:var(--mut)">…</p></div></div>';fp.className="on";fp.dataset.k="o";
-  loadTF(s,BK[S.book].s,function(d){var r=d&&d[k+1],e=$("tfc");if(!e)return;e.innerHTML=r?tfHTML(r,s,k,a,b):'<p style="color:var(--mut);font-size:18px">یہ تفسیر ابھی ایپ میں شامل نہیں ہوئی۔ رکوع '+an(k+1)+' (آیات '+an(a)+'–'+an(b)+') جلد شامل کیا جائے گا۔</p>'})}
+function tfShow(k){var a=AYS[k],b=AYS[k+1]-1,n=ST.length,z=S.tfz||1,bk=BK[S.book];
+  lock=false;close_();
+  fp.innerHTML='<div class="fh">'+BKB+'<b>📖 آسان ترجمۂ قرآن</b><button data-z="-">A−</button><button data-z="+">A+</button></div><div class="fb tfx az" style="--tz:'+z+'"><div id="tfc"><p style="color:var(--mut)">…</p></div></div>';fp.className="on";fp.dataset.k="o";
+  loadTF("at",bk.s,function(d){var r=d&&d[k+1],e=$("tfc");if(!e)return;
+    e.innerHTML=(r?azHTML(r,k,a,b):'<div class="az-th"><b>ℹ️ اطلاع</b>یہ ترجمہ ابھی ایپ میں شامل نہیں ہوا۔ رکوع '+an(k+1)+' (آیات '+an(a)+'–'+an(b)+') جلد شامل کیا جائے گا۔</div>')+'<div class="az-nav">'+(k>0?'<button data-tk="'+(k-1)+'">▶ پچھلا رکوع</button>':'<span></span>')+(k<n-1?'<button data-tk="'+(k+1)+'">اگلا رکوع ◀</button>':'<span></span>')+'</div>'})}
 var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
   if(d.fa==="cls"){nav("splash");return}if(d.fa==="x"){goBack();return}
   if(d.s){var v=d.v;S[d.s]=v==="true"?true:v==="false"?false:v;apply();settings(true);return}
@@ -379,8 +410,9 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.c!==undefined){S.cls=d.c;sv();nav("books");return}
   if(d.b!==undefined){if(!d.b){toast("یہ سورت کے نوٹس جلد آئیں گے");return}lock=false;openBook(d.b);nav("reader");return}
   if(d.p!==undefined){S.page=+d.p;apply();fpClose();lock=false;close_();return}
-  if(d.src){tfShow(+d.rk,d.src);return}
-  if(d.rk!==undefined){tfMenu(+d.rk);return}
+  if(d.tk!==undefined){tfShow(+d.tk);return}
+  if(d.z){var zz=Math.max(.85,Math.min(1.5,(S.tfz||1)+(d.z==="+"?.1:-.1)));S.tfz=+zz.toFixed(2);sv();var ez=fp.querySelector(".az");if(ez)ez.style.setProperty("--tz",S.tfz);return}
+  if(d.rk!==undefined){tfShow(+d.rk);return}
   if(d.a==="clr"){delete S.ink[K()];apply();toast("لکھائی مٹا دی");return}
   if(d.st!==undefined){FBS.r=+d.st;fbUpd();return}
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
