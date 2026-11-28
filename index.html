@@ -251,6 +251,13 @@ body.night .abop .abp b,body.night .abl b{color:#ffcc66}
 .ic.dot i:after{content:"";position:absolute;top:2px;right:4px;width:12px;height:12px;border-radius:50%;background:#e53935;border:2px solid var(--card)}
 #splash p{color:#0f5d46;font-size:19px;font-weight:700;-webkit-text-stroke:.3px currentColor}
 body.night #splash p{color:#4cc79a}
+.wch{background:linear-gradient(135deg,#075e54,#128c7e 55%,#25d366);color:#fff;border-radius:20px;padding:14px 16px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(7,94,84,.4)}
+.wch-h{display:flex;align-items:center;margin-bottom:6px}
+.wch-h s{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:22px;margin-left:10px;flex:none}
+.wch-h b{font-size:20px;color:#fff;line-height:1.8}
+.wch p{margin:0 0 8px;font-size:16px;line-height:2.2;text-align:justify}
+.wch-l span{display:block;font-size:15px;line-height:2;background:rgba(255,255,255,.15);border-radius:10px;padding:0 10px;margin-bottom:5px}
+.wch-b{width:100%;font:inherit;font-size:20px;font-weight:700;border:0;border-radius:16px;padding:12px;margin-top:8px;background:#fff;color:#075e54;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -390,8 +397,8 @@ function goBack(){if(sh.className==="on"){if(!lock)close_();return true}if(fp.cl
 function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.innerHTML='<div class="fh">'+BKB+'<b>'+(S.cls==="11"?"گیارہویں":"بارہویں")+' جماعت کا نصاب</b>'+(S.book?'':'')+'<button data-fa="cls">جماعت بدلیں</button></div><div class="fb">'+l.map(function(b){return'<button class="it" data-b="'+(b[2]||"")+'">'+b[0]+(b[2]?"":" 🔒")+"<small>"+b[1]+(b[2]?"":" · نوٹس جلد آئیں گے")+"</small></button>"}).join("")+"</div>";fp.className="on";fp.dataset.k="books"}
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
-var CN="usman-notes-v11",oBusy=false,WACH="";
-var APPV=2,APPN="1.1",UPDNEW=null,UPDMSG="",updBusy=false;
+var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
+var APPV=3,APPN="1.2",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -445,7 +452,7 @@ function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").sc
   +c("⚡","#1e88e5","فوری کام",r("🗑️","#e53935","اس صفحے کی لکھائی مٹائیں","قلم سے کی گئی تحریر صاف ہو جائے گی","clr")+r("⛶","#00897b","مکمل اسکرین","آن یا آف کریں","fs"))
   +c("📚","#0f7a5a","نصاب اور آف لائن",r("📖","#43a047","دوسری سورت یا جماعت","نصاب کی فہرست پر جائیں","bk")+r("📥","#3949ab","تمام ڈیٹا آف لائن محفوظ کریں","ایک بار دبائیں، پھر انٹرنیٹ کے بغیر پڑھیں","offall")+'<div class="dls" id="dls"></div><div style="color:var(--mut);font-size:13px;margin-top:6px;text-align:center">اگر براؤزر کا ڈیٹا صاف ہو جائے تو یہی بٹن دوبارہ دبائیں</div>')
   +c("💡","#f9a825","مفید ٹپس",'<div class="tip"><s>🤏</s>دو انگلیوں سے زوم کریں</div><div class="tip"><s>👆</s>دو بار ٹیپ سے زوم ہوتا ہے</div><div class="tip"><s>📱</s>بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں یا دکھائیں</div>')
-  +(WACH?c("📢","#25a244","واٹس ایپ چینل",r("📲","#25d366","چینل فالو کریں","ایپ کا لنک اور نئی اپ ڈیٹس یہاں ملیں گی","wach")):'')
+  +(WACH?'<div class="wch"><div class="wch-h"><s>📢</s><b>واٹس ایپ چینل ضرور فالو کریں</b></div><p>اس چینل پر آپ کو ایپ کا تازہ ترین لنک ملے گا۔ اگر کبھی ایپلیکیشن غائب ہو جائے یا کھلنا بند ہو جائے، تو فوراً اس چینل پر جائیں، نئے لنک سے ایپ دوبارہ کھولیں اور اسے اپنے پاس محفوظ کر لیں۔</p><p>اس میں فضول پیغامات نہیں ہوں گے، صرف کام کی اطلاعات ہوں گی۔ اس لیے ضرور فالو کریں تاکہ ایپ کے بارے میں بروقت معلومات، نئی اپڈیٹس اور نیا مواد آپ تک پہنچتا رہے۔</p><div class="wch-l"><span>✅ ایپ کا تازہ ترین لنک</span><span>✅ بروقت اپڈیٹس اور اطلاعات</span><span>✅ کوئی فضول پیغام نہیں</span></div><button class="wch-b" data-a="wach">📲 چینل فالو کریں</button></div>':'')
   +'<div class="stft"><b>Usman Notes</b>نسخہ 11 · بغیر کمپریشن + HD زوم (360 dpi)<br>Developed by Ashfaq Khan</div>',y)}
 function about(){
   function c(ic,col,t,body){return'<div class="stc" style="--c:'+col+';border-top:4px solid '+col+'"><h4 style="color:'+col+'"><s style="background:'+col+'">'+ic+'</s>'+t+'</h4>'+body+'</div>'}
