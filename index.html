@@ -396,7 +396,7 @@ function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   b.disabled=updBusy}
 function hsh(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h+":"+t.length}
 function myHash(){var st=document.querySelector("style"),sc=Array.prototype.filter.call(document.scripts,function(x){return!x.src})[0];return hsh((st?st.textContent:"")+(sc?sc.textContent:""))}
-function freshHash(h){var a=h.indexOf("<style>"),b=h.indexOf("</style>"),c=h.indexOf("<script>"),d=h.indexOf("</script>",c);return hsh(h.slice(a+7,b)+h.slice(c+8,d))}
+function freshHash(h){var a=h.indexOf("<style>"),b=h.indexOf("</style>"),c=h.indexOf("<scr"+"ipt>"),d=h.indexOf("</scr"+"ipt>",c);return hsh(h.slice(a+7,b)+h.slice(c+8,d))}
 async function chkUpd(silent){if(updBusy||location.protocol==="file:")return;updBusy=true;
   if(!silent){UPDMSG="چیک ہو رہا ہے…";updUI()}
   try{var v={v:0},stale=false,got=false,r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}).catch(function(){return null});
