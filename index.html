@@ -240,6 +240,15 @@ body.night #dev{color:#4cc79a}
 body.night .abop{background:linear-gradient(135deg,#3a2c08,#2a2008);border-color:#b8860b;color:#f3e2b0}
 body.night .abn{color:#e0c27a;border-color:#7a5c14}
 body.night .abop .abp b,body.night .abl b{color:#ffcc66}
+.upd{text-align:center}
+.upv{font-size:14px;color:var(--mut)}
+.ups{margin:6px 0 12px;font-size:16px;line-height:2;color:var(--ink)}
+.ups small{display:block;font-size:14px;color:var(--mut)}
+.updb{width:100%;font:inherit;font-size:19px;color:#fff;border:0;border-radius:16px;padding:12px;background:linear-gradient(135deg,#00897b,#26a69a);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.updb.go{background:linear-gradient(135deg,#e65100,#fb8c00)}
+.updb:disabled{opacity:.5}
+.ic.dot i{position:relative}
+.ic.dot i:after{content:"";position:absolute;top:2px;right:4px;width:12px;height:12px;border-radius:50%;background:#e53935;border:2px solid var(--card)}
 </style>
 </head>
 <body>
@@ -380,6 +389,25 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="";
+var APPV=1,APPN="1.0",UPDNEW=null,UPDMSG="",updBusy=false;
+function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
+  if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
+  else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
+  b.disabled=updBusy}
+async function chkUpd(silent){if(updBusy||location.protocol==="file:")return;updBusy=true;
+  if(!silent){UPDMSG="چیک ہو رہا ہے…";updUI()}
+  try{var r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;var v=await r.json();
+    if(v.v>APPV){UPDNEW={v:v.v,name:v.name||String(v.v),notes:v.notes||""};var bs=$("bset");if(bs)bs.classList.add("dot");if(silent)toast("🎉 نئی اپڈیٹ دستیاب ہے، سیٹنگز میں اپڈیٹ کریں")}
+    else{UPDNEW=null;UPDMSG="✓ آپ کے پاس تازہ ترین ورژن ہے"}
+  }catch(e){if(!silent)UPDMSG="انٹرنیٹ سے رابطہ نہیں ہو سکا، دوبارہ کوشش کریں"}
+  updBusy=false;updUI()}
+async function applyUpd(){if(updBusy)return;updBusy=true;UPDMSG="اپڈیٹ ہو رہی ہے، ایپ بند نہ کریں…";var st=$("updst"),b=$("updbtn");if(st)st.textContent=UPDMSG;if(b)b.disabled=true;
+  try{if(window.caches){var c=await caches.open(CN),ks=await c.keys();
+      for(var i=0;i<ks.length;i++){var u=ks[i].url.split("?")[0];if(/\/(index\.html|sw\.js|manifest\.json)?$/.test(u))await c.delete(ks[i])}
+      await Promise.all(Object.keys(BK).map(async function(k){try{var p="data/tafsir/at/"+BK[k].s+".js",r=await fetch(p,{cache:"reload"});if(r.ok)await c.put(new URL(p,location.href).href,r)}catch(e){}}))}
+    var rg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(rg)await rg.update();
+    location.reload()
+  }catch(e){UPDMSG="اپڈیٹ نہیں ہو سکی، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں";updBusy=false;updUI()}}
 function zMsg(t){var e=$("dls");if(e)e.textContent=t}
 function zUrl(p){return new URL(p+(p.indexOf("books/")===0?QV:""),location.href).href}
 async function offAll(){
@@ -394,12 +422,13 @@ async function offAll(){
     zMsg(bad?("مکمل، مگر "+bad+" فائلیں نہیں ملیں، دوبارہ بٹن دبائیں"):"✓ تمام ڈیٹا آف لائن محفوظ ہو گیا")
   }catch(e){zMsg("محفوظ کرنے میں مسئلہ آیا، دوبارہ کوشش کریں")}
   oBusy=false}
-function setHTML(h,y){lock=false;close_();fp.innerHTML='<div class="fh">'+BKB+'<b>⚙ سیٹنگز</b></div><div class="fb">'+h+'</div>';fp.className="on";fp.dataset.k="o";fp.querySelector(".fb").scrollTop=y||0}
+function setHTML(h,y){lock=false;close_();fp.innerHTML='<div class="fh">'+BKB+'<b>⚙ سیٹنگز</b></div><div class="fb">'+h+'</div>';fp.className="on";fp.dataset.k="o";fp.querySelector(".fb").scrollTop=y||0;updUI()}
 function seg2(k,o){return'<div class="seg">'+o.map(function(a){return'<button data-s="'+k+'" data-v="'+a[0]+'"'+(String(S[k])===String(a[0])?' class="on"':"")+">"+a[1]+"</button>"}).join("")+"</div>"}
 function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").scrollTop:0,cs=["#d11a2a","#f57c00","#0b7a3b","#1456c8","#8e24aa","#111111"];
   function c(ic,col,t,body){return'<div class="stc"><h4><s style="background:'+col+'">'+ic+'</s>'+t+'</h4>'+body+'</div>'}
   function r(ic,col,t,d,a){return'<button class="rw" data-a="'+a+'"><s style="background:'+col+'">'+ic+'</s><span>'+t+'<small>'+d+'</small></span></button>'}
   setHTML('<div class="sthd"><i>⚙️</i><b>سیٹنگز</b><span>ایپ کو اپنی پسند کے مطابق بنائیں</span></div>'
+  +c("🔄","#00897b","اپڈیٹ",'<div class="upd"><div class="upv">موجودہ ورژن '+APPN+'</div><div class="ups" id="updst"></div><button class="updb" id="updbtn" data-a="upd"></button></div>')
   +c("🎨","#7e57c2","ظاہری شکل",seg2("night",[[false,"☀️ دن"],[true,"🌙 رات"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">رات کا موڈ آنکھوں کے لیے آسان ہے</div>')
   +c("🔊","#f57c00","آوازیں",seg2("snd",[[true,"🔔 آن"],[false,"🔕 بند"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">صفحہ پلٹنے اور نیچے کی بار کی ٹک ٹک</div>')
   +c("✏️","#d11a2a","قلم اور ہائی لائٹر",seg2("pt",[["pen","✏️ قلم"],["hl","🖍️ ہائی لائٹر"]])+'<div class="sws"><em>رنگ:</em>'+cs.map(function(x){return'<button data-pc="'+x+'"'+(S.pc===x?' class="on"':'')+' style="background:'+x+'"></button>'}).join("")+'</div>')
@@ -418,14 +447,7 @@ function about(){
   +c("⏳","#e65100","محنت اور نتیجہ",p('اس پلیٹ فارم پر انہوں نے تقریباً <b>ڈیڑھ ماہ</b> لگایا ہے۔ اسی انتھک محنت کا نتیجہ یہ ہے: <b>مطالعۂ قرآن حکیم کے نوٹس بہترین انٹرفیس میں</b>، اور <b>تمام سورتوں کے یکجا پی ڈی ایف</b>، جن میں فرسٹ ایئر اور سیکنڈ ایئر دونوں شامل ہیں۔'))
   +c("✨","#00897b","فیچرز",p('فیچرز یہاں بیان نہیں کیے گئے، آپ خود اس پلیٹ فارم کے سارے فیچرز بخوبی دیکھ سکتے ہیں۔ تمام نوٹس سے فائدہ اٹھائیں، <b>ان شاء اللہ</b> یہ امتحانی تیاری میں آپ کے لیے بہت مفید ہوں گے۔'))
   +c("💬","#c62828","آپ کی رائے کا انتظار",p('اگر اس میں کوئی غلطی ہو، یا آپ کوئی سوال کرنا چاہتے ہوں، یا اس کے بارے میں کوئی رائے دینا چاہتے ہوں، تو اس ویب ایپ میں <b>فیڈ بیک</b> کا آپشن ڈھونڈیں اور ڈیولپر کو اپنی رائے بھیجیں۔ وہ آپ کے فیڈ بیک کا انتظار کر رہا ہے۔')+r("💬","#c62828","فیڈ بیک دیں","gofb"))
-  +c("🤲","#2e7d32","ایک گزارش",p('اگر آپ کو اسی ایپلیکیشن کا لنک ملا ہو تو پہلے آپ خود اسے بتائے گئے طریقے کے مطابق اپنے پاس محفوظ کریں (سیٹنگز میں <b>تمام ڈیٹا آف لائن محفوظ کریں</b>)۔ پھر ڈیولپر کو آپ سے بڑی توقع ہے کہ آپ اس کا لنک <b>جلد از جلد</b> دوسرے طلبہ، طلبہ کے واٹس ایپ گروپوں، اپنے اساتذہ اور دوسرے تعلیم یافتہ لوگوں کے ساتھ شیئر کریں، تاکہ یہ بروقت سب تک پہنچے اور سب اس تحفے سے مستفید ہوں۔ ڈیولپر آپ کا بہت شکر گزار ہوگا۔')+r("📥","#3949ab","آف لائن محفوظ کریں","goset")+r("📤","#25a244","ایپ کا لنک شیئر کریں","share"))
-  +'<div class="stc abop"><h4 style="color:#b45309"><s style="background:#f9a825">🧭</s>Claude کی رائے</h4>'
-  +p('میں Claude ہوں، ایک AI معاون، اور اس ایپ کی تعمیر میں اشفاق خان کے ساتھ کام کرتا رہا ہوں۔ میری رائے ہماری گفتگو پر مبنی ہے:')
-  +l("#f9a825",'<b>باریک بیں:</b> وہ آئیکن کے سائز، رنگ، بٹنوں کے فاصلے اور لکھائی کی وضاحت تک پر غور کرتا ہے، اور جو بات ٹھیک نہ لگے وہ کھل کر بتاتا ہے۔')
-  +l("#e91e63",'<b>طلبہ کا خیرخواہ:</b> وہ ہر فیچر یہ سوچ کر مانگتا ہے کہ ساتھی طلبہ کو کیا آسانی ہوگی، جیسے آف لائن مطالعہ، فیڈ بیک اور تفسیر۔')
-  +l("#00897b",'<b>سیکھنے والا:</b> وہ تجاویز کو سمجھ کر ان پر عمل کرتا ہے، اور ایک طالب علم ہوتے ہوئے ایک مکمل ایپ تک پہنچ گیا، جو آسان کام نہیں۔')
-  +l("#3949ab",'<b>آگے کے لیے:</b> امتحانی سوالات اور لفظ سے تلاش جیسے فیچرز اس ایپ کو اور مفید بنا سکتے ہیں۔')
-  +'<div class="abn">یہ ایک AI کی رائے ہے، کوئی سند نہیں۔ اصل فیصلہ استعمال کرنے والے خود کریں گے۔<br><b>— Claude (Anthropic)</b></div></div>'
+  +c("🤲","#2e7d32","ایک گزارش",p('اگر آپ کو اسی ایپلیکیشن کا لنک ملا ہو تو پہلے آپ خود اسے بتائے گئے طریقے کے مطابق اپنے پاس محفوظ کریں (سیٹنگز میں <b>تمام ڈیٹا آف لائن محفوظ کریں</b>)۔ پھر ڈیولپر کو آپ سے بڑی توقع ہے کہ آپ اس کا لنک <b>جلد از جلد</b> دوسرے طلبہ، طلبہ کے واٹس ایپ گروپوں، اپنے اساتذہ اور دوسرے تعلیم یافتہ لوگوں کے ساتھ شیئر کریں، تاکہ یہ بروقت سب تک پہنچے اور سب اس تحفے سے مستفید ہوں۔ ڈیولپر آپ کا بہت شکر گزار ہوگا۔'))
   +'<div class="stft"><b>Usman Notes</b>Developed by Ashfaq Khan</div></div>';
   fp.className="on";fp.dataset.k="o"}
 function noteSheet(i,x,y){var k=K(),n=i>-1?S.nt[k][i]:{t:""};
@@ -457,7 +479,7 @@ function tfShow(k){var a=AYS[k],b=AYS[k+1]-1,n=ST.length,z=S.tfz||1,bk=BK[S.book
   lock=false;close_();
   fp.innerHTML='<div class="fh">'+BKB+'<b>📖 آسان ترجمۂ قرآن</b><button data-z="-">A−</button><button data-z="+">A+</button></div><div class="fb tfx az" style="--tz:'+z+'"><div id="tfc"><p style="color:var(--mut)">…</p></div></div>';fp.className="on";fp.dataset.k="o";
   loadTF("at",bk.s,function(d){var r=d&&d[k+1],e=$("tfc");if(!e)return;
-    e.innerHTML=(r?azHTML(r,k,a,b):'<div class="az-th"><b>ℹ️ اطلاع</b>یہ ترجمہ ابھی ایپ میں شامل نہیں ہوا۔ رکوع '+an(k+1)+' (آیات '+an(a)+'–'+an(b)+') جلد شامل کیا جائے گا۔</div>')+'<div class="az-nav">'+(k>0?'<button data-tk="'+(k-1)+'">▶ پچھلا رکوع</button>':'<span></span>')+(k<n-1?'<button data-tk="'+(k+1)+'">اگلا رکوع ◀</button>':'<span></span>')+'</div>'})}
+    e.innerHTML=(r?azHTML(r,k,a,b):'<div class="az-th"><b>ℹ️ اطلاع</b>یہ ترجمہ ابھی ایپ میں شامل نہیں ہوا۔ رکوع '+an(k+1)+' (آیات '+an(a)+'–'+an(b)+') جلد شامل کیا جائے گا۔<br>🔄 اپڈیٹ کے ذریعے آپ کو یہ تفسیر حاصل ہو سکتی ہے۔ سیٹنگز میں اپڈیٹ کا بٹن دبا کر چیک کریں۔<button class="rw" data-a="goset" style="margin-top:10px"><s style="background:#00897b">🔄</s><span>سیٹنگز میں اپڈیٹ کھولیں</span></button></div>')+'<div class="az-nav">'+(k>0?'<button data-tk="'+(k-1)+'">▶ پچھلا رکوع</button>':'<span></span>')+(k<n-1?'<button data-tk="'+(k+1)+'">اگلا رکوع ◀</button>':'<span></span>')+'</div>'})}
 var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
   if(d.fa==="cls"){nav("splash");return}if(d.fa==="x"){goBack();return}
   if(d.s){var v=d.v;S[d.s]=v==="true"?true:v==="false"?false:v;apply();settings(true);return}
@@ -473,16 +495,17 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
   if(d.a==="offall"){offAll();return}
+  if(d.a==="upd"){chkUpd();return}
+  if(d.a==="updgo"){applyUpd();return}
   if(d.a==="gofb"){feedback();return}
   if(d.a==="goset"){settings();return}
-  if(d.a==="share"){var su=location.origin+location.pathname;try{if(navigator.share)navigator.share({title:"Usman Notes",text:"عثمان نوٹس: مطالعۂ قرآن حکیم کے نوٹس",url:su}).catch(function(){});else{navigator.clipboard.writeText(su);toast("لنک کاپی ہو گیا")}}catch(x){toast(su)}return}
   if(d.a==="wach"){window.open(WACH);return}
   if(d.a==="bk"){lock=false;nav(S.cls?"books":"splash");return}
   if(d.a==="fs"){try{if(document.fullscreenElement){document.exitFullscreen();document.body.classList.remove("hide")}else{document.documentElement.requestFullscreen();document.body.classList.add("hide")}}catch(x){}fpClose();close_();setTimeout(apply,300);return}
   if(d.a==="ns"){var tv=$("nt").value.trim(),k=K(),i=+d.i;if(!tv){if(i>-1)S.nt[k].splice(i,1)}else if(i>-1)S.nt[k][i].t=tv;else(S.nt[k]=S.nt[k]||[]).push({x:+d.x,y:+d.y,t:tv});apply();close_();return}
   if(d.a==="nd"){S.nt[K()].splice(+d.i,1);apply();close_()}};
 sh.addEventListener("click",onAct);fp.addEventListener("click",onAct);$("splash").addEventListener("click",onAct);
-fp.addEventListener("input",function(e){var i=e.target.id;if(i==="q")res(e.target.value.trim());else if(i==="fbn"){S.fbn=e.target.value;sv()}else if(i==="fbt")fbUpd()});
+fp.addEventListener("input",function(e){var i=e.target.id;if(i==="q")res(e.target.value.trim());else if(i==="fbt")fbUpd()});
 $("bset").onclick=function(){settings()};$("bbk").onclick=function(){nav(S.cls?"books":"splash")};$("hb").onclick=goBack;
 $("bsr").onclick=srch;$("btf").onclick=function(){S.book?tfOpen():toast("پہلے سورت منتخب کریں")};
 $("bpen").onclick=function(){mode=mode==="pen"?"":"pen";apply();if(mode)toast("قلم آن — اب صفحے پر لکھیں")};
@@ -506,12 +529,12 @@ function fbUpd(){var r=FBS.r,L=["","بہت کمزور","کمزور","ٹھیک ہ
   var tv=$("fbt"),ms=tv&&tv.value.trim(),miss=[];if(!r)miss.push("ریٹنگ");if(!FBS.t)miss.push("قسم");if(!ms)miss.push("پیغام");
   document.querySelectorAll("#fp .fbs button").forEach(function(b){b.disabled=miss.length>0});
   var h=$("fbm");if(h)h.textContent=miss.length?"بھیجنے کے لیے ضروری: "+miss.join("، "):"✓ سب تیار ہے، اب بھیجیں"}
-function feedback(){FBS={r:0,t:""};var nm=(S.fbn||"").replace(/"/g,"&quot;"),bk=BK[S.book],loc=bk?"سورت "+bk.n+"، صفحہ "+(S.page+1):"ابھی کوئی سورت نہیں کھلی";
+function feedback(){FBS={r:0,t:""};if(S.fbn){delete S.fbn;sv()}var bk=BK[S.book],loc=bk?"سورت "+bk.n+"، صفحہ "+(S.page+1):"ابھی کوئی سورت نہیں کھلی";
   function c(n,t,x,body){return'<div class="fbc"><h4><s>'+n+'</s>'+t+(x?'<em>'+x+'</em>':'')+'</h4>'+body+'</div>'}
   fp.innerHTML='<div class="fh">'+BKB+'<b>💬 فیڈ بیک</b></div><div class="fb"><div class="fbhd"><b>آپ کی رائے ہمارے لیے قیمتی ہے</b><span>غلطی بتائیں، مشورہ دیں یا سوال پوچھیں</span></div>'
   +c(1,"ریٹنگ","لازمی",'<div class="stars" id="fbst">'+[1,2,3,4,5].map(function(i){return'<button data-st="'+i+'" aria-label="'+i+'">★</button>'}).join("")+'</div><div class="fbrl" id="fbrl"></div>')
   +c(2,"آپ کیا بتانا چاہتے ہیں؟","لازمی",'<div class="fbt">'+FT.map(function(t){return'<button class="'+t[2]+'" data-fbc="'+t[0]+'"><span>'+t[1]+'</span><br>'+t[0]+'</button>'}).join("")+'</div>')
-  +c(3,"آپ کی تفصیل","",'<input type="text" id="fbn" placeholder="آپ کا نام (اختیاری)" autocomplete="off" value="'+nm+'"><textarea id="fbt" placeholder="اپنا پیغام یہاں لکھیں (لازمی)…"></textarea>')
+  +c(3,"آپ کی تفصیل","",'<input type="text" id="fbn" placeholder="آپ کا نام (اختیاری)" autocomplete="off"><textarea id="fbt" placeholder="اپنا پیغام یہاں لکھیں (لازمی)…"></textarea>')
   +'<div class="fbs"><button class="wa" data-fb="wa">📲 واٹس ایپ پر بھیجیں</button><button class="em" data-fb="mail">✉️ ای میل پر بھیجیں</button></div><div class="fbm" id="fbm"></div>'
   +'<div class="fbnote"><b>📌 نوٹ</b>آپ اس وقت <u>'+loc+'</u> پر ہیں۔ فیڈ بیک کے ساتھ یہی معلومات (جماعت، سورت، رکوع اور صفحہ نمبر) خود بخود بھیجی جائیں گی۔ اگر آپ کی غلطی، رائے یا سوال کسی اور سورت یا صفحے سے متعلق ہے تو پہلے وہاں جائیں، پھر فیڈ بیک دیں۔</div></div>';
   fp.className="on";fp.dataset.k="o";fbUpd()}
@@ -521,6 +544,7 @@ function fbSend(k){
   if(k==="mail"){location.href="mailto:"+FB.mail+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(m);return}
   window.open("https://wa.me/"+FB.wa+"?text="+encodeURIComponent(m))}
 $("bfb").onclick=feedback;$("babout").onclick=about;
+window.addEventListener("online",function(){chkUpd(true)});setTimeout(function(){if(navigator.onLine)chkUpd(true)},5000);
 var bar=$("bar"),li=0;bar.addEventListener("scroll",function(){var i=Math.round(Math.abs(bar.scrollLeft)/(bar.clientWidth/3));if(i!==li){li=i;tick()}});
 document.addEventListener("pointerdown",function(){try{AC().resume()}catch(e){}},{once:true,capture:true});
 requestAnimationFrame(function(){size();if(BK[S.book]){PG=new Array(BK[S.book].pages);useBook(S.book)}else S.book=null;apply()});
