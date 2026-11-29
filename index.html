@@ -398,32 +398,30 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=3,APPN="1.2",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=4,APPN="1.3",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
   b.disabled=updBusy}
-function hsh(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h+":"+t.length}
-function myHash(){var st=document.querySelector("style"),sc=Array.prototype.filter.call(document.scripts,function(x){return!x.src})[0];return hsh((st?st.textContent:"")+(sc?sc.textContent:""))}
-function freshHash(h){var a=h.indexOf("<style>"),b=h.indexOf("</style>"),c=h.indexOf("<scr"+"ipt>"),d=h.indexOf("</scr"+"ipt>",c);return hsh(h.slice(a+7,b)+h.slice(c+8,d))}
 async function chkUpd(silent){if(updBusy||location.protocol==="file:")return;updBusy=true;
   if(!silent){UPDMSG="چیک ہو رہا ہے…";updUI()}
-  try{var v={v:0},stale=false,got=false,r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}).catch(function(){return null});
-    if(r&&r.ok){v=await r.json();got=true}
-    var r2=await fetch("index.html?t="+Date.now(),{cache:"no-store"}).catch(function(){return null});
-    if(r2&&r2.ok){stale=freshHash(await r2.text())!==myHash();got=true}
-    if(!got)throw 0;
-    if(v.v>APPV||stale){UPDNEW={v:v.v,name:v.name||"جدید",notes:v.notes||"ایپ میں نئی تبدیلیاں اور بہتریاں"};var bs=$("bset");if(bs)bs.classList.add("dot");if(silent)toast("🎉 نئی اپڈیٹ دستیاب ہے، سیٹنگز میں اپڈیٹ کریں")}
+  try{var r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;var v=await r.json();if(!(v.v>0))throw 0;
+    if(v.v>APPV){UPDNEW={v:v.v,name:v.name||"جدید",notes:v.notes||"ایپ میں نئی تبدیلیاں اور بہتریاں"};var bs=$("bset");if(bs)bs.classList.add("dot");if(silent)toast("🎉 نئی اپڈیٹ دستیاب ہے، سیٹنگز میں اپڈیٹ کریں")}
     else{UPDNEW=null;UPDMSG="✓ آپ کے پاس تازہ ترین ورژن ہے"}
   }catch(e){if(!silent)UPDMSG="انٹرنیٹ سے رابطہ نہیں ہو سکا، دوبارہ کوشش کریں"}
   updBusy=false;updUI()}
-async function applyUpd(){if(updBusy)return;updBusy=true;UPDMSG="اپڈیٹ ہو رہی ہے، ایپ بند نہ کریں…";var st=$("updst"),b=$("updbtn");if(st)st.textContent=UPDMSG;if(b)b.disabled=true;
-  try{if(window.caches){var c=await caches.open(CN),ks=await c.keys();
-      for(var i=0;i<ks.length;i++){var u=ks[i].url.split("?")[0];if(/\/(index\.html|sw\.js|manifest\.json)?$/.test(u))await c.delete(ks[i])}
-      await Promise.all(Object.keys(BK).map(async function(k){try{var p="data/tafsir/at/"+BK[k].s+".js",r=await fetch(p,{cache:"reload"});if(r.ok)await c.put(new URL(p,location.href).href,r)}catch(e){}}))}
-    await Promise.all([fetch("index.html",{cache:"reload"}),fetch(location.pathname,{cache:"reload"})].map(function(p){return p.catch(function(){return 0})}));
-    var rg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(rg)await rg.update();
-    location.reload()
+function updStep(t){UPDMSG=t;var st=$("updst");if(st)st.textContent=t}
+async function applyUpd(){if(updBusy)return;updBusy=true;var b=$("updbtn");if(b)b.disabled=true;var ts=Date.now();
+  try{
+    updStep("1/3 تفسیر کا ڈیٹا تازہ ہو رہا ہے…");
+    if(window.caches){var c=await caches.open(CN),ks=await c.keys();
+      for(var i=0;i<ks.length;i++){var u=ks[i].url,p=u.split("?")[0];if(/\/(index\.html|sw\.js|manifest\.json)?$/.test(p)||/[?&](t|u)=\d+/.test(u))await c.delete(ks[i])}
+      await Promise.all(Object.keys(BK).map(async function(k){try{var q="data/tafsir/at/"+BK[k].s+".js",r=await fetch(q+"?t="+ts,{cache:"no-store"});if(r.ok)await c.put(new URL(q,location.href).href,r)}catch(e){}}))}
+    updStep("2/3 ایپ کی نئی فائلیں لی جا رہی ہیں…");
+    var chk=await fetch("index.html?t="+ts,{cache:"no-store"});if(!chk.ok)throw 0;
+    var rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)for(var j=0;j<rs.length;j++)await rs[j].unregister();
+    updStep("3/3 ایپ دوبارہ کھل رہی ہے…");
+    location.replace(location.pathname.replace(/[^\/]*$/,"")+"index.html?u="+ts)
   }catch(e){UPDMSG="اپڈیٹ نہیں ہو سکی، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں";updBusy=false;updUI()}}
 function zMsg(t){var e=$("dls");if(e)e.textContent=t}
 function zUrl(p){return new URL(p+(p.indexOf("books/")===0?QV:""),location.href).href}
@@ -528,7 +526,8 @@ $("bsr").onclick=srch;$("btf").onclick=function(){S.book?tfOpen():toast("پہل�
 $("bpen").onclick=function(){mode=mode==="pen"?"":"pen";apply();if(mode)toast("قلم آن — اب صفحے پر لکھیں")};
 $("bnote").onclick=function(){mode=mode==="note"?"":"note";apply();if(mode)toast("صفحے پر جہاں نوٹ چاہیے وہاں ٹیپ کریں")};
 $("bbm").onclick=function(){if(!S.book)return;var l=S.bm[S.book]=S.bm[S.book]||[],i=l.indexOf(S.page);if(i>-1){l.splice(i,1);toast("بُک مارک ہٹایا")}else{l.push(S.page);toast("بُک مارک محفوظ")}apply()};
-ld();try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js")}catch(e){}
+ld();if(/[?&]u=\d+/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}}
+try{navigator.serviceWorker&&navigator.serviceWorker.register("sw.js")}catch(e){}
 try{history.pushState({u:1},"")}catch(e){}
 window.addEventListener("popstate",function(){if(goBack()){try{history.pushState({u:1},"")}catch(e){}}});
 if(!window.PointerEvent||!(window.CSS&&CSS.supports&&CSS.supports("clip-path","polygon(0 0,10px 0,10px 10px)")))$("old").style.display="block";
