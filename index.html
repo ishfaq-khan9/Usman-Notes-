@@ -427,7 +427,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=11,APPN="2.0",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=12,APPN="2.1",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"")+(FROMUPD?"<small style=\"color:#c62828\">⚠️ اپڈیٹ کے بعد بھی پرانا ورژن کھلا ہے۔ براؤزر کی سیٹنگز میں اس سائٹ کا کیش صاف کر کے دوبارہ کھولیں۔</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -579,10 +579,11 @@ if(!window.PointerEvent||!(window.CSS&&CSS.supports&&CSS.supports("clip-path","p
 var FB={mail:"ashfuqkhani9@gmail.com",wa:"923089093980",wan:"03089093980"},
 FT=[["غلطی کی نشاندہی","🐞","t0"],["رائے","💡","t1"],["سوال","❓","t2"]],
 FBS={r:0,t:""};
-function fbMsg(){var b=BK[S.book],n=$("fbn").value.trim(),st="",ty=FT.filter(function(t){return t[0]===FBS.t})[0],loc="-";
+function fbMsg(k){var bk=BK[S.book],n=$("fbn").value.trim(),st="",ty=FT.filter(function(t){return t[0]===FBS.t})[0],w=k==="wa",ln="━━━━━━━━━━━━━━━━━━",ru="-";
+  function B(t){return w?"*"+t+"*":t}
   for(var i=1;i<=5;i++)st+=i<=FBS.r?"★":"☆";
-  if(b){var r=rks(S.page);loc=b.n+" — صفحہ "+(S.page+1)+" / "+b.pages+(r.length?" — رکوع "+r.map(function(k){return k+1}).join(" / "):"")}
-  return"📩 Usman Notes فیڈ بیک\n━━━━━━━━━━━━\n"+ty[1]+" قسم: "+ty[0]+"\n⭐ ریٹنگ: "+st+" ("+FBS.r+"/5)\n👤 نام: "+(n||"نامعلوم")+"\n🎓 جماعت: "+(S.cls?S.cls+"ویں":"-")+"\n📖 مقام: "+loc+"\n━━━━━━━━━━━━\n✍ "+$("fbt").value.trim()}
+  if(bk){var r=rks(S.page);if(r.length)ru=r.map(function(x){return x+1}).join(" / ")}
+  return ln+"\n"+B("عثمان نوٹس · فیڈ بیک")+"\n"+ln+"\n"+B("قسم:")+"  "+ty[0]+"\n"+B("ریٹنگ:")+"  "+st+"  ("+FBS.r+"/5)\n"+B("نام:")+"  "+(n||"نامعلوم")+"\n"+B("جماعت:")+"  "+(S.cls?S.cls+"ویں":"-")+"\n"+B("سورت:")+"  "+(bk?bk.n:"-")+"\n"+B("صفحہ:")+"  "+(bk?(S.page+1)+" / "+bk.pages:"-")+"\n"+B("رکوع:")+"  "+ru+"\n"+ln+"\n"+B("پیغام:")+"\n"+$("fbt").value.trim()+"\n"+ln}
 function fbUpd(){var r=FBS.r,L=["","بہت کمزور","کمزور","ٹھیک ہے","اچھی","بہت عمدہ"];
   document.querySelectorAll("#fbst button").forEach(function(b){b.className=+b.dataset.st<=r?"on":""});
   var rl=$("fbrl");if(rl)rl.textContent=r?L[r]+" ("+r+"/5)":"ستارے پر ٹیپ کر کے ریٹنگ دیں";
@@ -601,7 +602,7 @@ function feedback(){FBS={r:0,t:""};if(S.fbn){delete S.fbn;sv()}var bk=BK[S.book]
   fp.className="on";fp.dataset.k="o";fbUpd()}
 function fbSend(k){
   if(!FBS.r||!FBS.t||!$("fbt").value.trim())return;
-  var m=fbMsg(),sub="Usman Notes — "+FBS.t+" — "+FBS.r+"/5",ms=$("fbm");
+  var m=fbMsg(k),sub="Usman Notes — "+FBS.t+" — "+FBS.r+"/5",ms=$("fbm");
   if(k==="mail"){location.href="mailto:"+FB.mail+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(m);return}
   window.open("https://wa.me/"+FB.wa+"?text="+encodeURIComponent(m))}
 $("bfb").onclick=feedback;
