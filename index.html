@@ -265,6 +265,19 @@ body.night #splash #dev{color:#4cc79a}
 .tip>div{flex:1;text-align:justify}
 .tipm{display:none}.tipm.open{display:block}
 .tipb{display:block;margin:6px auto 0;font:inherit;font-size:14px;color:var(--acc);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:3px 16px}
+.stg-top{display:flex;text-align:center}
+.stg-top div{flex:1}
+.stg-top small{display:block;color:var(--mut);font-size:13px}
+.stg-top b{font:700 22px system-ui;color:#1565c0}
+body.night .stg-top b{color:#64b5f6}
+.stg-bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;margin:10px 0 4px}
+.stg-bar i{display:block;height:100%;background:linear-gradient(90deg,#1e88e5,#26c6da);border-radius:99px}
+.stg-pc{text-align:center;font-size:13px;color:var(--mut)}
+.stg-row{margin-top:10px;border-radius:12px;padding:6px 12px;font-size:15px;line-height:2}
+.stg-row.ok{background:rgba(46,125,50,.14);color:#2e7d32}
+.stg-row.warn{background:rgba(230,81,0,.14);color:#e65100}
+body.night .stg-row.ok{color:#81c784}body.night .stg-row.warn{color:#ffb74d}
+.stg-n{margin-top:8px;font-size:13px;color:var(--mut);line-height:2;text-align:center}
 </style>
 </head>
 <body>
@@ -402,7 +415,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=9,APPN="1.8",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=10,APPN="1.9",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"")+(FROMUPD?"<small style=\"color:#c62828\">⚠️ اپڈیٹ کے بعد بھی پرانا ورژن کھلا ہے۔ براؤزر کی سیٹنگز میں اس سائٹ کا کیش صاف کر کے دوبارہ کھولیں۔</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -469,8 +482,15 @@ function about(){
   +c("✨","#00897b","فیچرز",p('فیچرز یہاں بیان نہیں کیے گئے، آپ خود اس پلیٹ فارم کے سارے فیچرز بخوبی دیکھ سکتے ہیں۔ تمام نوٹس سے فائدہ اٹھائیں، <b>ان شاء اللہ</b> یہ امتحانی تیاری میں آپ کے لیے بہت مفید ہوں گے۔'))
   +c("💬","#c62828","آپ کی رائے کا انتظار",p('اگر اس میں کوئی غلطی ہو، یا آپ کوئی سوال کرنا چاہتے ہوں، یا اس کے بارے میں کوئی رائے دینا چاہتے ہوں، تو اس ویب ایپ میں <b>فیڈ بیک</b> کا آپشن ڈھونڈیں اور ڈیولپر کو اپنی رائے بھیجیں۔ وہ آپ کے فیڈ بیک کا انتظار کر رہا ہے۔')+r("💬","#c62828","فیڈ بیک دیں","gofb"))
   +c("🤲","#2e7d32","ایک گزارش",p('اگر آپ کو اسی ایپلیکیشن کا لنک ملا ہو تو پہلے آپ خود اسے بتائے گئے طریقے کے مطابق اپنے پاس محفوظ کریں (سیٹنگز میں <b>تمام ڈیٹا آف لائن محفوظ کریں</b>)۔ پھر ڈیولپر کو آپ سے بڑی توقع ہے کہ آپ اس کا لنک <b>جلد از جلد</b> دوسرے طلبہ، طلبہ کے واٹس ایپ گروپوں، اپنے اساتذہ اور دوسرے تعلیم یافتہ لوگوں کے ساتھ شیئر کریں، تاکہ یہ بروقت سب تک پہنچے اور سب اس تحفے سے مستفید ہوں۔ ڈیولپر آپ کا بہت شکر گزار ہوگا۔'))
+  +c("💾","#1565c0","آف لائن ڈیٹا کی حالت",'<div id="stg"><div class="stg-n">…</div></div>')
   +'</div>';
-  fp.className="on";fp.dataset.k="o"}
+  fp.className="on";fp.dataset.k="o";stgInfo()}
+async function stgInfo(){var e=$("stg");if(!e)return;
+  try{if(!(navigator.storage&&navigator.storage.estimate))throw 0;
+    var r=await navigator.storage.estimate(),u=r.usage||0,q=r.quota||0,p=navigator.storage.persisted?await navigator.storage.persisted():false,pc=q?Math.min(100,u/q*100):0;
+    function f(b){return b>=1073741824?(b/1073741824).toFixed(2)+" GB":Math.round(b/1048576)+" MB"}
+    e.innerHTML='<div class="stg-top"><div><small>محفوظ ڈیٹا</small><b>'+f(u)+'</b></div><div><small>اس فون پر اجازت</small><b>'+f(q)+'</b></div></div><div class="stg-bar"><i style="width:'+(u?Math.max(pc,2):0)+'%"></i></div><div class="stg-pc">'+pc.toFixed(1)+'% استعمال</div><div class="stg-row '+(p?'ok':'warn')+'">'+(p?'✅ مستقل اسٹوریج: ڈیٹا خود نہیں مٹے گا':'⚠️ عارضی اسٹوریج: فون میں جگہ کم ہونے پر براؤزر ڈیٹا مٹا سکتا ہے')+'</div>'+(p?'':'<button class="tipb" data-a="persist">🔒 مستقل اسٹوریج کی درخواست کریں</button>')+'<div class="stg-n">یہ اعداد اندازاً ہیں اور براؤزر کے مطابق بدل سکتے ہیں۔ ڈیٹا مٹ جائے تو سیٹنگز میں "تمام ڈیٹا آف لائن محفوظ کریں" دوبارہ دبائیں۔</div>'
+  }catch(x){e.innerHTML='<div class="stg-n">یہ براؤزر ڈیٹا کی مقدار نہیں بتا سکتا۔</div>'}}
 function noteSheet(i,x,y){var k=K(),n=i>-1?S.nt[k][i]:{t:""};
   open_("<h3>📝 نوٹ</h3><textarea id='nt' placeholder='یہاں نوٹ لکھیں…'>"+n.t+"</textarea><div class='sg'><button data-a='ns' data-i='"+i+"' data-x='"+(x||0)+"' data-y='"+(y||0)+"'>محفوظ کریں</button>"+(i>-1?"<button data-a='nd' data-i='"+i+"'>حذف</button>":"")+"</div>")}
 function srch(){var b=BK[S.book];if(!b){toast("پہلے سورت منتخب کریں");return}fp.innerHTML='<div class="fh">'+BKB+'<b>🔍 تلاش / صفحے پر جائیں</b></div><div style="padding:10px 12px 0;flex:none"><input type="text" id="q" placeholder="صفحہ، رکوع یا آیت نمبر لکھیں" autocomplete="off"></div><div class="fb"><div id="qr"></div><h4>بُک مارکس</h4><div id="bml"></div><div style="color:var(--mut);font-size:13px;margin-top:10px">نوٹ: صفحات تصویر کی شکل میں ہیں، اس لیے تلاش صفحہ، رکوع اور آیت کے نمبر سے ہوتی ہے۔</div></div>';fp.className="on";fp.dataset.k="o";bml();setTimeout(function(){$("q").focus()},150)}
@@ -516,6 +536,7 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
   if(d.a==="about"){about();return}
+  if(d.a==="persist"){try{navigator.storage.persist().then(function(){stgInfo()})}catch(x){}return}
   if(d.a==="tipmore"){var tm=$("tipm"),op=tm.classList.toggle("open");t.textContent=op?"▲ کم دکھائیں":"▼ مزید دکھائیں";return}
   if(d.a==="offall"){offAll();return}
   if(d.a==="upd"){chkUpd();return}
