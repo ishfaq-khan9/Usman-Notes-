@@ -330,7 +330,7 @@ var QV=location.protocol==="file:"?"":"?v=7";
 var PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842"><rect width="595" height="842" fill="#fbf8ee"/><text x="297" y="400" font-size="28" text-anchor="middle" fill="#0f5d46" font-family="Noto Nastaliq Urdu,Noto Naskh Arabic,sans-serif">یہ صفحہ پیش نظارہ میں شامل نہیں</text><text x="297" y="460" font-size="24" text-anchor="middle" fill="#6a6f64" font-family="Noto Nastaliq Urdu,Noto Naskh Arabic,sans-serif">مکمل اور صاف ایپ زپ فائل میں ہے</text></svg>');
 function src(i){var id=S.book;if(window.EMB)return(EMB[id]&&EMB[id][i])||PH;return"books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp"+QV}
 function pl(c,w,p){return'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+p+'"/>'}
-function pageHTML(i){var k=S.book+":"+i,h='<div class="sheet"><img src="'+src(i)+'" draggable="false"><svg class="ink" viewBox="0 0 1 1" preserveAspectRatio="none">';
+function pageHTML(i){var k=S.book+":"+i,h='<div class="sheet"><img src="'+src(i)+'" draggable="false" onerror="imgFix(this)"><svg class="ink" viewBox="0 0 1 1" preserveAspectRatio="none">';
   (S.ink[k]||[]).forEach(function(s){h+=pl(s[0],s[1],s[2])});h+="</svg>";
   (S.nt[k]||[]).forEach(function(n,j){h+='<span class="nm" data-n="'+j+'" style="left:'+n.x*100+'%;top:'+n.y*100+'%">📝</span>'});return h+"</div>"}
 function size(){var w=stage.clientWidth,h=stage.clientHeight,sw=Math.floor(Math.min(w,h*595/842));W=sw;H=Math.round(sw*842/595);bookEl.style.left=Math.round((w-W)/2)+"px";bookEl.style.top=Math.round((h-H)/2)+"px";var s=document.documentElement.style;s.setProperty("--sw",W+"px");s.setProperty("--sh",H+"px")}
@@ -427,7 +427,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=12,APPN="2.1",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=13,APPN="2.2",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"")+(FROMUPD?"<small style=\"color:#c62828\">⚠️ اپڈیٹ کے بعد بھی پرانا ورژن کھلا ہے۔ براؤزر کی سیٹنگز میں اس سائٹ کا کیش صاف کر کے دوبارہ کھولیں۔</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -459,16 +459,23 @@ async function applyUpd(){if(updBusy)return;updBusy=true;var b=$("updbtn");if(b)
   }catch(e){UPDMSG="اپڈیٹ نہیں ہو سکی (مرحلہ "+stage+": "+((e&&e.message)||"خرابی")+")۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں";updBusy=false;updUI();var p2=$("updpop");if(p2){p2.classList.remove("busy");var pt=$("updpt");if(pt)pt.textContent=UPDMSG}}}
 function zMsg(t){var e=$("dls");if(e)e.textContent=t}
 function zUrl(p){return new URL(p+(p.indexOf("books/")===0?QV:""),location.href).href}
+function okRes(r,p){if(!r||!r.ok)return false;var ct=(r.headers.get("content-type")||"").toLowerCase();if(ct.indexOf("text/html")>-1)return false;if(/\.webp$/.test(p))return ct===""||ct.indexOf("image/")===0;return true}
+function imgFix(im){if(im.dataset.f)return;im.dataset.f="1";var u=im.src.split("#")[0];(window.caches?caches.open(CN).then(function(c){return c.delete(u)}):Promise.resolve()).then(function(){im.src=u+"#r"+Date.now()}).catch(function(){})}
 async function offAll(){
   if(oBusy)return;if(location.protocol==="file:"||window.EMB||!window.caches){zMsg("یہ سہولت صرف انٹرنیٹ والے ورژن میں ہے");return}
   var L=["fonts/jameel.ttf"];Object.keys(BK).forEach(function(id){L.push("data/tafsir/at/"+BK[id].s+".js");for(var i=0;i<BK[id].pages;i++)L.push("books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp")});
   oBusy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  var cch,done=0,bad=0;
+  var cch,done=0,bad=0,good=0;
   try{cch=await caches.open(CN);
     for(var i=0;i<L.length;i+=6){
-      await Promise.all(L.slice(i,i+6).map(async function(p){var u=zUrl(p);try{if(!(await cch.match(u))){var r=await fetch(u);if(r.ok)await cch.put(u,r);else bad++}}catch(e){bad++}done++}));
-      zMsg(done+" / "+L.length)}
-    zMsg(bad?("مکمل، مگر "+bad+" فائلیں نہیں ملیں، دوبارہ بٹن دبائیں"):"✓ تمام ڈیٹا آف لائن محفوظ ہو گیا")
+      await Promise.all(L.slice(i,i+6).map(async function(p){var u=zUrl(p);
+        try{var m=await cch.match(u);if(okRes(m,p)){done++;return}
+          if(m)await cch.delete(u);
+          for(var t=0;t<3;t++){try{var r=await tf(u,30000);if(okRes(r,p)){var bl=await r.clone().blob();if(bl.size>500){await cch.put(u,r);done++;return}}}catch(e){}}
+          bad++}catch(e){bad++}}));
+      zMsg((done+bad)+" / "+L.length)}
+    for(var j=0;j<L.length;j++){if(okRes(await cch.match(zUrl(L[j])),L[j]))good++}
+    zMsg(good===L.length?"✓ تمام "+good+" فائلیں درست محفوظ ہو گئیں":"مکمل، مگر "+(L.length-good)+" فائلیں نہیں آئیں۔ انٹرنیٹ ٹھیک ہونے پر یہی بٹن دوبارہ دبائیں، صرف باقی فائلیں لی جائیں گی")
   }catch(e){zMsg("محفوظ کرنے میں مسئلہ آیا، دوبارہ کوشش کریں")}
   oBusy=false}
 function setHTML(h,y){lock=false;close_();fp.innerHTML='<div class="fh">'+BKB+'<b>⚙ سیٹنگز</b></div><div class="fb">'+h+'</div>';fp.className="on";fp.dataset.k="o";fp.querySelector(".fb").scrollTop=y||0;updUI()}
