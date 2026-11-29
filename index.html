@@ -259,7 +259,7 @@ body.night #splash p{color:#4cc79a}
 .wch-l span{display:block;font-size:15px;line-height:2;background:rgba(255,255,255,.15);border-radius:10px;padding:0 10px;margin-bottom:5px}
 .wch-b{width:100%;font:inherit;font-size:20px;font-weight:700;border:0;border-radius:16px;padding:12px;margin-top:8px;background:#fff;color:#075e54;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 #fp{z-index:55}
-#splash #dev{width:auto;max-width:none;margin:34px 0 0;padding:8px 6px;border:0;border-radius:0;background:transparent;box-shadow:none;font:italic 700 19px Georgia,"Noto Serif",serif;color:#0f5d46;letter-spacing:.4px;line-height:1.4}
+#splash #dev{width:auto;max-width:none;margin:34px 0 0;padding:8px 6px;border:0;border-radius:0;background:transparent;box-shadow:none;font:italic 700 15px Georgia,"Noto Serif",serif;color:#0f5d46;letter-spacing:.4px;line-height:1.4}
 body.night #splash #dev{color:#4cc79a}
 .tip b{color:var(--acc)}
 .tip>div{flex:1;text-align:justify}
@@ -402,7 +402,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=8,APPN="1.7",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=9,APPN="1.8",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"")+(FROMUPD?"<small style=\"color:#c62828\">⚠️ اپڈیٹ کے بعد بھی پرانا ورژن کھلا ہے۔ براؤزر کی سیٹنگز میں اس سائٹ کا کیش صاف کر کے دوبارہ کھولیں۔</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
