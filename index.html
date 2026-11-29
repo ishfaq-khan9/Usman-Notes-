@@ -306,6 +306,8 @@ body.night .stg-row.ok{color:#81c784}body.night .stg-row.warn{color:#ffb74d}
 .sc .pb i{display:block;height:100%;background:var(--c);border-radius:99px}
 .sc .pl{display:block;font-size:12px;color:var(--c);margin-top:3px}
 .sc .ar{font-size:30px;color:var(--mut);margin-right:6px;flex:none}
+.bkhd{position:relative}
+.rst{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:99px;padding:3px 12px;font:inherit;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -440,14 +442,14 @@ function show(v){if(v==="splash"){fpClose();close_();$("splash").style.display="
 function nav(v){var i=VS.indexOf(v);if((v==="reader"||v==="splash")&&i>-1)VS.length=i+1;else if(VS[VS.length-1]!==v)VS.push(v);show(v)}
 function goBack(){if(sh.className==="on"){if(!lock)close_();return true}if(fp.className==="on"&&fp.dataset.k!=="books"){fpClose();return true}if(VS.length>1){VS.pop();show(VS[VS.length-1]);return true}return false}
 function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[],cl=["#0f7a5a","#1e88e5","#8e24aa","#e65100","#c62828","#00897b","#3949ab","#6d4c41"],yr=S.cls==="11";
-  fp.innerHTML='<div class="fh">'+BKB+'<b>'+(yr?"گیارہویں":"بارہویں")+' جماعت کا نصاب</b><button data-fa="cls">جماعت بدلیں</button></div><div class="fb"><div class="bkhd" style="background:'+(yr?"linear-gradient(135deg,#0f5d46,#12957a 60%,#1fb58f)":"linear-gradient(135deg,#4a148c,#7b1fa2 60%,#e91e63)")+'"><i>'+(yr?"📗":"📘")+'</i><b>'+(yr?"فرسٹ ایئر":"سیکنڈ ایئر")+'</b><span>'+l.length+' سورتیں · مطالعۂ قرآن حکیم</span></div>'
+  fp.innerHTML='<div class="fh">'+BKB+'<b>'+(yr?"گیارہویں":"بارہویں")+' جماعت کا نصاب</b><button data-fa="cls">جماعت بدلیں</button></div><div class="fb"><div class="bkhd" style="background:'+(yr?"linear-gradient(135deg,#0f5d46,#12957a 60%,#1fb58f)":"linear-gradient(135deg,#4a148c,#7b1fa2 60%,#e91e63)")+'"><i>'+(yr?"📗":"📘")+'</i><b>'+(yr?"فرسٹ ایئر":"سیکنڈ ایئر")+'</b><span>'+l.length+' سورتیں · مطالعۂ قرآن حکیم</span><button class="rst" data-a="rst">↺ ری سیٹ</button></div>'
   +l.map(function(b,i){var c=cl[i%cl.length],bk=BK[b[2]],pg=S.pos[b[2]]||0,pc=bk&&pg>0?Math.round((pg+1)/bk.pages*100):0;
     return'<button class="sc" data-b="'+(b[2]||"")+'" style="--c:'+c+'"><span class="n">'+(i+1)+'</span><span class="bd"><span class="t">سورۃ '+b[0]+'</span><span class="m">'+b[1]+'</span>'+(pc?'<span class="pb"><i style="width:'+pc+'%"></i></span><span class="pl">آخری صفحہ '+(pg+1)+' · '+pc+'%</span>':'')+'</span><span class="ar">‹</span></button>'}).join("")+'</div>';
   fp.className="on";fp.dataset.k="books"}
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=14,APPN="2.3",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=15,APPN="2.4",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"")+(FROMUPD?"<small style=\"color:#c62828\">⚠️ اپڈیٹ کے بعد بھی پرانا ورژن کھلا ہے۔ براؤزر کی سیٹنگز میں اس سائٹ کا کیش صاف کر کے دوبارہ کھولیں۔</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -594,6 +596,8 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
   if(d.a==="about"){about();return}
+  if(d.a==="rst"){if(!t.dataset.rc){t.dataset.rc="1";t.textContent="⚠️ پکا؟ دوبارہ دبائیں";setTimeout(function(){if(t.isConnected){delete t.dataset.rc;t.textContent="↺ ری سیٹ"}},4000);return}
+    (SY[S.cls]||[]).forEach(function(b){delete S.pos[b[2]]});sv();bookSheet();toast("پڑھائی کی پیش رفت ری سیٹ ہو گئی");return}
   if(d.a==="updlater"){var pl=$("updpop");if(pl)pl.remove();return}
   if(d.a==="persist"){try{navigator.storage.persist().then(function(){stgInfo()})}catch(x){}return}
   if(d.a==="tipmore"){var tm=$("tipm"),op=tm.classList.toggle("open");t.textContent=op?"▲ کم دکھائیں":"▼ مزید دکھائیں";return}
