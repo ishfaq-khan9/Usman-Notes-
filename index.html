@@ -298,11 +298,7 @@ function ld(){try{var s=JSON.parse(localStorage.getItem("un1")||"null");if(s)for
 function sv(){try{localStorage.setItem("un1",JSON.stringify(S))}catch(e){}}
 function an(n){return String(n)}
 function toast(m){var t=$("toast");t.textContent=m;t.className="on";setTimeout(function(){t.className=""},1500)}
-var PS=[];(window.SND||["sounds/page1.mp3","sounds/page2.mp3","sounds/page3.mp3","sounds/page4.mp3"]).forEach(function(u){var a=new Audio();a.preload="auto";a.src=u;PS.push(a)});
-function AC(){return snd.c||(snd.c=new(window.AudioContext||window.webkitAudioContext)())}
-var SB=[],SNDL=window.SND||["sounds/page1.mp3","sounds/page2.mp3","sounds/page3.mp3","sounds/page4.mp3"];
-function sndLoad(){if(sndLoad.b)return;sndLoad.b=1;SNDL.forEach(function(u){fetch(u).then(function(r){return r.ok?r.arrayBuffer():null}).then(function(b){if(!b)return;return new Promise(function(ok,no){AC().decodeAudioData(b,ok,no)})}).then(function(a){if(a)SB.push(a)}).catch(function(){})})}
-function snd(){if(!S.snd)return;try{if(SB.length){var c=AC(),o=c.createBufferSource(),g=c.createGain();o.buffer=SB[Math.floor(Math.random()*SB.length)];g.gain.value=.9;o.connect(g);g.connect(c.destination);o.start();return}if(PS.length){var x=PS[Math.floor(Math.random()*PS.length)].cloneNode();x.volume=.9;x.play()}}catch(e){}}
+var ACX;function AC(){return ACX||(ACX=new(window.AudioContext||window.webkitAudioContext)())}
 function tick(){if(!S.snd)return;try{var c=AC(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type="triangle";o.frequency.setValueAtTime(1700,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.05)}catch(e){}}
 function K(){return S.book+":"+S.page}
 var QV=location.protocol==="file:"?"":"?v=7";
@@ -339,11 +335,11 @@ function curl(px,py,cy,m){
 function anim(p0,p1,cy,m,lift,done){busy=true;var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);
   curl(p0[0]+(p1[0]-p0[0])*e,p0[1]+(p1[1]-p0[1])*e+lift*Math.sin(Math.PI*k),cy,m);
   if(k<1)requestAnimationFrame(f);else done()})(t0)}
-function turn(dir,p,cy){snd(); // finish a page turn from current fold position
+function turn(dir,p,cy){ // finish a page turn from current fold position
   anim(p,[W*2.05,cy],cy,dir<0,0,function(){S.page+=dir;apply()})}
 function auto(dir){
   if(busy||S.page+dir<0||S.page+dir>=PG.length)return;
-  snd();size();under.innerHTML=pageHTML(S.page+dir);
+  size();under.innerHTML=pageHTML(S.page+dir);
   anim([0,0],[W*2.05,0],0,dir<0,H*.45,function(){S.page+=dir;apply()})}
 
 // ---- Gestures: curl / pinch / pan / ink / tap ----
@@ -406,7 +402,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=6,APPN="1.5",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=7,APPN="1.6",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -435,7 +431,7 @@ function zMsg(t){var e=$("dls");if(e)e.textContent=t}
 function zUrl(p){return new URL(p+(p.indexOf("books/")===0?QV:""),location.href).href}
 async function offAll(){
   if(oBusy)return;if(location.protocol==="file:"||window.EMB||!window.caches){zMsg("یہ سہولت صرف انٹرنیٹ والے ورژن میں ہے");return}
-  var L=SNDL.concat(["fonts/jameel.ttf"]);Object.keys(BK).forEach(function(id){L.push("data/tafsir/at/"+BK[id].s+".js");for(var i=0;i<BK[id].pages;i++)L.push("books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp")});
+  var L=["fonts/jameel.ttf"];Object.keys(BK).forEach(function(id){L.push("data/tafsir/at/"+BK[id].s+".js");for(var i=0;i<BK[id].pages;i++)L.push("books/"+id+"/"+("00"+(i+1)).slice(-3)+".webp")});
   oBusy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   var cch,done=0,bad=0;
   try{cch=await caches.open(CN);
@@ -453,11 +449,11 @@ function settings(k){var y=k&&fp.querySelector(".fb")?fp.querySelector(".fb").sc
   setHTML('<div class="sthd"><i>⚙️</i><b>سیٹنگز</b><span>ایپ کو اپنی پسند کے مطابق بنائیں</span></div>'
   +c("🔄","#00897b","اپڈیٹ",'<div class="upd"><div class="upv">موجودہ ورژن '+APPN+'</div><div class="ups" id="updst"></div><button class="updb" id="updbtn" data-a="upd"></button></div>')
   +c("🎨","#7e57c2","ظاہری شکل",seg2("night",[[false,"☀️ دن"],[true,"🌙 رات"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">رات کا موڈ آنکھوں کے لیے آسان ہے</div>')
-  +c("🔊","#f57c00","آوازیں",seg2("snd",[[true,"🔔 آن"],[false,"🔕 بند"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">صفحہ پلٹنے اور نیچے کی بار کی ٹک ٹک</div>')
+  +c("🔊","#f57c00","آوازیں",seg2("snd",[[true,"🔔 آن"],[false,"🔕 بند"]])+'<div style="color:var(--mut);font-size:13px;margin-top:8px">نیچے کی بار کی ٹک ٹک</div>')
   +c("✏️","#d11a2a","قلم اور ہائی لائٹر",seg2("pt",[["pen","✏️ قلم"],["hl","🖍️ ہائی لائٹر"]])+'<div class="sws"><em>رنگ:</em>'+cs.map(function(x){return'<button data-pc="'+x+'"'+(S.pc===x?' class="on"':'')+' style="background:'+x+'"></button>'}).join("")+'</div>')
   +c("⚡","#1e88e5","فوری کام",r("🗑️","#e53935","اس صفحے کی لکھائی مٹائیں","قلم سے کی گئی تحریر صاف ہو جائے گی","clr")+r("⛶","#00897b","مکمل اسکرین","آن یا آف کریں","fs"))
   +c("📚","#0f7a5a","نصاب اور آف لائن",r("📖","#43a047","دوسری سورت یا جماعت","نصاب کی فہرست پر جائیں","bk")+r("📥","#3949ab","تمام ڈیٹا آف لائن محفوظ کریں","ایک بار دبائیں، پھر انٹرنیٹ کے بغیر پڑھیں","offall")+'<div class="dls" id="dls"></div><div style="color:var(--mut);font-size:13px;margin-top:6px;text-align:center">اگر براؤزر کا ڈیٹا صاف ہو جائے تو یہی بٹن دوبارہ دبائیں</div>')
-  +c("💡","#f9a825","مفید ٹپس",'<div class="tip"><s>🤏</s>دو انگلیوں سے زوم کریں</div><div class="tip"><s>👆</s>دو بار ٹیپ سے زوم ہوتا ہے</div><div class="tip"><s>📱</s>بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں یا دکھائیں</div><div id="tipm" class="tipm"><div class="tip"><s>📚</s><div><b>شروع کرنے کا طریقہ:</b> پہلی سکرین پر اپنی جماعت (11th یا 12th) چنیں، پھر فہرست میں سے سورت کھولیں۔ جماعت یا سورت بدلنے کے لیے نیچے کی بار میں "سورتیں" دبائیں۔</div></div><div class="tip"><s>📖</s><div><b>صفحہ پلٹنا:</b> انگلی کو صفحے پر دائیں طرف کھینچیں تو اگلا صفحہ اور بائیں طرف کھینچیں تو پچھلا صفحہ آتا ہے۔ یا بائیں کنارے پر ٹیپ سے اگلا اور دائیں کنارے پر ٹیپ سے پچھلا صفحہ کھلتا ہے۔</div></div><div class="tip"><s>🔍</s><div><b>تلاش:</b> "تلاش" دبائیں اور صفحہ، رکوع یا آیت کا نمبر لکھیں۔ رکوع کے عنوان کا لفظ لکھ کر بھی ڈھونڈ سکتے ہیں۔ اسی جگہ آپ کے بُک مارک کی فہرست بھی ملتی ہے۔</div></div><div class="tip"><s>📖</s><div><b>ترجمہ اور تفسیر:</b> "تفسیر" دبائیں تو اس صفحے کے رکوع کا آسان ترجمۂ قرآن کھلتا ہے۔ اگر صفحے پر دو رکوع ہوں تو پہلے رکوع چنیں۔ اوپر A+ اور A− سے لکھائی بڑی چھوٹی کریں، اور نیچے کے بٹنوں سے پچھلے یا اگلے رکوع پر جائیں۔</div></div><div class="tip"><s>✏️</s><div><b>قلم:</b> "قلم" دبا کر صفحے پر انگلی سے لکھیں۔ قلم یا ہائی لائٹر اور رنگ سیٹنگز میں چنیں۔ قلم آن ہو تو زوم اور صفحہ پلٹنا بند رہتا ہے، اس لیے لکھ کر قلم دوبارہ دبا کر بند کر دیں۔ لکھائی مٹانے کے لیے سیٹنگز میں "اس صفحے کی لکھائی مٹائیں" دبائیں۔</div></div><div class="tip"><s>📝</s><div><b>نوٹ:</b> "نوٹ" دبائیں، پھر صفحے پر جہاں چاہیں ٹیپ کر کے نوٹ لکھیں اور محفوظ کریں۔ صفحے پر بنے 📝 نشان پر ٹیپ سے نوٹ دوبارہ کھلتا ہے، جسے بدل یا حذف کر سکتے ہیں۔</div></div><div class="tip"><s>🔖</s><div><b>بُک مارک:</b> "بُک مارک" دبانے سے موجودہ صفحہ محفوظ ہو جاتا ہے اور آئیکن ستارہ بن جاتا ہے۔ دوبارہ دبانے سے ہٹ جاتا ہے۔</div></div><div class="tip"><s>📥</s><div><b>آف لائن پڑھنا:</b> انٹرنیٹ چل رہا ہو تو سیٹنگز میں "تمام ڈیٹا آف لائن محفوظ کریں" ایک بار دبائیں اور مکمل ہونے تک ایپ کھلی رکھیں۔ اس کے بعد انٹرنیٹ کے بغیر بھی پڑھ سکیں گے۔</div></div><div class="tip"><s>📲</s><div><b>ہوم اسکرین:</b> براؤزر کے مینو سے "ہوم اسکرین پر شامل کریں" چنیں تاکہ ایپ عام ایپ کی طرح کھلے۔</div></div><div class="tip"><s>🔄</s><div><b>اپڈیٹ:</b> سیٹنگز کے آئیکن پر سرخ نقطہ ہو تو نئی اپڈیٹ آئی ہے۔ سیٹنگز میں "اپڈیٹ" کا بٹن دبا کر اسے لگا لیں۔</div></div><div class="tip"><s>🔊</s><div><b>آواز اور رات کا موڈ:</b> صفحہ پلٹنے کی آواز اور دن رات کا موڈ سیٹنگز میں بدلا جا سکتا ہے۔ آواز نہ آئے تو فون کی میڈیا آواز اور سائلنٹ موڈ دیکھ لیں۔</div></div><div class="tip"><s>💬</s><div><b>فیڈ بیک:</b> غلطی، رائے یا سوال بھیجنے کے لیے نیچے کی بار میں "فیڈ بیک" دبائیں۔ ریٹنگ، قسم اور پیغام لازمی ہیں، اور بھیجتے وقت آپ کی جماعت، سورت اور صفحہ خود ساتھ جاتا ہے۔</div></div></div><button class="tipb" data-a="tipmore">▼ مزید دکھائیں</button>')
+  +c("💡","#f9a825","مفید ٹپس",'<div class="tip"><s>🤏</s>دو انگلیوں سے زوم کریں</div><div class="tip"><s>👆</s>دو بار ٹیپ سے زوم ہوتا ہے</div><div class="tip"><s>📱</s>بیچ میں ایک بار ٹیپ سے نیچے کی بار چھپائیں یا دکھائیں</div><div id="tipm" class="tipm"><div class="tip"><s>📚</s><div><b>شروع کرنے کا طریقہ:</b> پہلی سکرین پر اپنی جماعت (11th یا 12th) چنیں، پھر فہرست میں سے سورت کھولیں۔ جماعت یا سورت بدلنے کے لیے نیچے کی بار میں "سورتیں" دبائیں۔</div></div><div class="tip"><s>📖</s><div><b>صفحہ پلٹنا:</b> انگلی کو صفحے پر دائیں طرف کھینچیں تو اگلا صفحہ اور بائیں طرف کھینچیں تو پچھلا صفحہ آتا ہے۔ یا بائیں کنارے پر ٹیپ سے اگلا اور دائیں کنارے پر ٹیپ سے پچھلا صفحہ کھلتا ہے۔</div></div><div class="tip"><s>🔍</s><div><b>تلاش:</b> "تلاش" دبائیں اور صفحہ، رکوع یا آیت کا نمبر لکھیں۔ رکوع کے عنوان کا لفظ لکھ کر بھی ڈھونڈ سکتے ہیں۔ اسی جگہ آپ کے بُک مارک کی فہرست بھی ملتی ہے۔</div></div><div class="tip"><s>📖</s><div><b>ترجمہ اور تفسیر:</b> "تفسیر" دبائیں تو اس صفحے کے رکوع کا آسان ترجمۂ قرآن کھلتا ہے۔ اگر صفحے پر دو رکوع ہوں تو پہلے رکوع چنیں۔ اوپر A+ اور A− سے لکھائی بڑی چھوٹی کریں، اور نیچے کے بٹنوں سے پچھلے یا اگلے رکوع پر جائیں۔</div></div><div class="tip"><s>✏️</s><div><b>قلم:</b> "قلم" دبا کر صفحے پر انگلی سے لکھیں۔ قلم یا ہائی لائٹر اور رنگ سیٹنگز میں چنیں۔ قلم آن ہو تو زوم اور صفحہ پلٹنا بند رہتا ہے، اس لیے لکھ کر قلم دوبارہ دبا کر بند کر دیں۔ لکھائی مٹانے کے لیے سیٹنگز میں "اس صفحے کی لکھائی مٹائیں" دبائیں۔</div></div><div class="tip"><s>📝</s><div><b>نوٹ:</b> "نوٹ" دبائیں، پھر صفحے پر جہاں چاہیں ٹیپ کر کے نوٹ لکھیں اور محفوظ کریں۔ صفحے پر بنے 📝 نشان پر ٹیپ سے نوٹ دوبارہ کھلتا ہے، جسے بدل یا حذف کر سکتے ہیں۔</div></div><div class="tip"><s>🔖</s><div><b>بُک مارک:</b> "بُک مارک" دبانے سے موجودہ صفحہ محفوظ ہو جاتا ہے اور آئیکن ستارہ بن جاتا ہے۔ دوبارہ دبانے سے ہٹ جاتا ہے۔</div></div><div class="tip"><s>📥</s><div><b>آف لائن پڑھنا:</b> انٹرنیٹ چل رہا ہو تو سیٹنگز میں "تمام ڈیٹا آف لائن محفوظ کریں" ایک بار دبائیں اور مکمل ہونے تک ایپ کھلی رکھیں۔ اس کے بعد انٹرنیٹ کے بغیر بھی پڑھ سکیں گے۔</div></div><div class="tip"><s>📲</s><div><b>ہوم اسکرین:</b> براؤزر کے مینو سے "ہوم اسکرین پر شامل کریں" چنیں تاکہ ایپ عام ایپ کی طرح کھلے۔</div></div><div class="tip"><s>🔄</s><div><b>اپڈیٹ:</b> سیٹنگز کے آئیکن پر سرخ نقطہ ہو تو نئی اپڈیٹ آئی ہے۔ سیٹنگز میں "اپڈیٹ" کا بٹن دبا کر اسے لگا لیں۔</div></div><div class="tip"><s>🌙</s><div><b>رات کا موڈ:</b> دن اور رات کا موڈ سیٹنگز میں بدلا جا سکتا ہے۔</div></div><div class="tip"><s>💬</s><div><b>فیڈ بیک:</b> غلطی، رائے یا سوال بھیجنے کے لیے نیچے کی بار میں "فیڈ بیک" دبائیں۔ ریٹنگ، قسم اور پیغام لازمی ہیں، اور بھیجتے وقت آپ کی جماعت، سورت اور صفحہ خود ساتھ جاتا ہے۔</div></div></div><button class="tipb" data-a="tipmore">▼ مزید دکھائیں</button>')
   +(WACH?'<div class="wch"><div class="wch-h"><s>📢</s><b>واٹس ایپ چینل ضرور فالو کریں</b></div><p>اس چینل پر آپ کو ایپ کا تازہ ترین لنک ملے گا۔ اگر کبھی ایپلیکیشن غائب ہو جائے یا کھلنا بند ہو جائے، تو فوراً اس چینل پر جائیں، نئے لنک سے ایپ دوبارہ کھولیں اور اسے اپنے پاس محفوظ کر لیں۔</p><p>اس میں فضول پیغامات نہیں ہوں گے، صرف کام کی اطلاعات ہوں گی۔ اس لیے ضرور فالو کریں تاکہ ایپ کے بارے میں بروقت معلومات، نئی اپڈیٹس اور نیا مواد آپ تک پہنچتا رہے۔</p><div class="wch-l"><span>✅ ایپ کا تازہ ترین لنک</span><span>✅ بروقت اپڈیٹس اور اطلاعات</span><span>✅ کوئی فضول پیغام نہیں</span></div><button class="wch-b" data-a="wach">📲 چینل فالو کریں</button></div>':'')
   +'<div class="stft"><b>Usman Notes</b>نسخہ 11 · بغیر کمپریشن + HD زوم (360 dpi)<br>Developed by Ashfaq Khan</div>',y)}
 function about(){
@@ -572,7 +568,7 @@ function fbSend(k){
 $("bfb").onclick=feedback;
 window.addEventListener("online",function(){chkUpd(true)});setTimeout(function(){if(navigator.onLine)chkUpd(true)},5000);
 var bar=$("bar"),li=0;bar.addEventListener("scroll",function(){var i=Math.round(Math.abs(bar.scrollLeft)/(bar.clientWidth/3));if(i!==li){li=i;tick()}});
-document.addEventListener("pointerdown",function(){try{AC().resume()}catch(e){}sndLoad()},{once:true,capture:true});
+document.addEventListener("pointerdown",function(){try{AC().resume()}catch(e){}},{once:true,capture:true});
 requestAnimationFrame(function(){size();if(BK[S.book]){PG=new Array(BK[S.book].pages);useBook(S.book)}else S.book=null;apply()});
 </script>
 </body>
