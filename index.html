@@ -259,8 +259,8 @@ body.night #splash p{color:#4cc79a}
 .wch-l span{display:block;font-size:15px;line-height:2;background:rgba(255,255,255,.15);border-radius:10px;padding:0 10px;margin-bottom:5px}
 .wch-b{width:100%;font:inherit;font-size:20px;font-weight:700;border:0;border-radius:16px;padding:12px;margin-top:8px;background:#fff;color:#075e54;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 #fp{z-index:55}
-#splash #dev{width:auto;max-width:none;margin:34px 0 0;padding:8px 20px;border:2px solid #0f5d46;border-radius:999px;background:transparent;box-shadow:none;font:italic 700 19px Georgia,"Noto Serif",serif;color:#0f5d46;letter-spacing:.4px;line-height:1.4}
-body.night #splash #dev{color:#4cc79a;border-color:#4cc79a}
+#splash #dev{width:auto;max-width:none;margin:34px 0 0;padding:8px 6px;border:0;border-radius:0;background:transparent;box-shadow:none;font:italic 700 19px Georgia,"Noto Serif",serif;color:#0f5d46;letter-spacing:.4px;line-height:1.4}
+body.night #splash #dev{color:#4cc79a}
 .tip b{color:var(--acc)}
 .tip>div{flex:1;text-align:justify}
 .tipm{display:none}.tipm.open{display:block}
@@ -281,7 +281,7 @@ body.night #splash #dev{color:#4cc79a;border-color:#4cc79a}
 <button class="ic" id="bset"><i><b class="gr">⚙️</b></i><span>سیٹنگز</span></button>
 </div></div>
 <div id="bd"></div><div id="sh"></div><div id="toast"></div>
-<div id="splash"><img src="icon-192.png" alt=""><h1>Usman Notes</h1><p>مطالعۂ قرآن حکیم</p><div id="old">یہ براؤزر پرانا ہے۔ براہ کرم Chrome میں کھولیں، ورنہ ایپ ٹھیک نہیں چلے گی۔</div><button data-c="11">11th Syllabus<br>(Part I)</button><button data-c="12">12th Syllabus<br>(Part II)</button><button id="dev" data-a="about">Developed by Ashfaq Khan ›</button></div>
+<div id="splash"><img src="icon-192.png" alt=""><h1>Usman Notes</h1><p>مطالعۂ قرآن حکیم</p><div id="old">یہ براؤزر پرانا ہے۔ براہ کرم Chrome میں کھولیں، ورنہ ایپ ٹھیک نہیں چلے گی۔</div><button data-c="11">11th Syllabus<br>(Part I)</button><button data-c="12">12th Syllabus<br>(Part II)</button><button id="dev" data-a="about">Developed by Ashfaq Khan</button></div>
 <div id="fp"></div>
 
 <script>
@@ -406,7 +406,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=5,APPN="1.4",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=6,APPN="1.5",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
