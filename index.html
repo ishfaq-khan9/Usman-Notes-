@@ -278,6 +278,18 @@ body.night .stg-top b{color:#64b5f6}
 .stg-row.warn{background:rgba(230,81,0,.14);color:#e65100}
 body.night .stg-row.ok{color:#81c784}body.night .stg-row.warn{color:#ffb74d}
 .stg-n{margin-top:8px;font-size:13px;color:var(--mut);line-height:2;text-align:center}
+#updpop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:24px}
+.up-c{width:100%;max-width:340px;background:var(--card);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.up-h{background:linear-gradient(135deg,#e65100,#fb8c00 55%,#ffca28);color:#fff;text-align:center;padding:18px 14px 14px}
+.up-h i{font-style:normal;font-size:46px;display:block;line-height:1.3}
+.up-h b{display:block;font-size:23px;line-height:1.9;color:#fff}
+.up-h span{display:inline-block;background:rgba(255,255,255,.28);border-radius:99px;padding:0 14px;font:600 14px system-ui}
+.up-b{padding:14px 18px 18px;text-align:center}
+.up-n{margin:0 0 8px;font-size:18px;line-height:2.1;color:var(--ink);font-weight:700}
+.up-t{margin:0 0 14px;font-size:15px;line-height:2;color:var(--mut)}
+.up-go{display:block;width:100%;font:inherit;font-size:20px;font-weight:700;color:#fff;border:0;border-radius:16px;padding:12px;background:linear-gradient(135deg,#2e7d32,#43a047);box-shadow:0 4px 10px rgba(0,0,0,.25);margin-bottom:10px}
+.up-later{display:block;width:100%;font:inherit;font-size:16px;color:var(--mut);background:none;border:0;padding:6px}
+#updpop.busy .up-go,#updpop.busy .up-later{display:none}
 </style>
 </head>
 <body>
@@ -415,7 +427,7 @@ function bookSheet(){$("splash").style.display="none";var l=SY[S.cls]||[];fp.inn
 function openBook(id){S.book=id;useBook(id);S.page=Math.min(S.pos[id]||0,BK[id].pages-1);PG=new Array(BK[id].pages);mode="";apply()}
 // ---- Offline save (browser cache) ----
 var CN="usman-notes-v11",oBusy=false,WACH="https://whatsapp.com/channel/0029VbDoggSAu3aMdjuwQE22";
-var APPV=10,APPN="1.9",UPDNEW=null,UPDMSG="",updBusy=false;
+var APPV=11,APPN="2.0",UPDNEW=null,UPDMSG="",updBusy=false;
 function updUI(){var st=$("updst"),b=$("updbtn");if(!st||!b)return;
   if(UPDNEW){st.innerHTML="🎉 نیا ورژن "+UPDNEW.name+" دستیاب ہے"+(UPDNEW.notes?"<small>"+UPDNEW.notes+"</small>":"")+(FROMUPD?"<small style=\"color:#c62828\">⚠️ اپڈیٹ کے بعد بھی پرانا ورژن کھلا ہے۔ براؤزر کی سیٹنگز میں اس سائٹ کا کیش صاف کر کے دوبارہ کھولیں۔</small>":"");b.textContent="⬇️ ابھی اپڈیٹ کریں";b.dataset.a="updgo";b.className="updb go"}
   else{st.textContent=UPDMSG||"نئی تفسیر اور بہتریاں حاصل کرنے کے لیے انٹرنیٹ پر چیک کریں";b.textContent="🔄 اپڈیٹ چیک کریں";b.dataset.a="upd";b.className="updb"}
@@ -424,12 +436,15 @@ function tf(u,ms){return new Promise(function(ok,no){var ac=window.AbortControll
 async function chkUpd(silent){if(updBusy||location.protocol==="file:")return;updBusy=true;
   if(!silent){UPDMSG="چیک ہو رہا ہے…";updUI()}
   try{var r=await tf("version.json?t="+Date.now(),15000);if(!r.ok)throw 0;var v=await r.json();if(!(v.v>0))throw 0;
-    if(v.v>APPV){UPDNEW={v:v.v,name:v.name||"جدید",notes:v.notes||"ایپ میں نئی تبدیلیاں اور بہتریاں"};var bs=$("bset");if(bs)bs.classList.add("dot");if(silent)toast("🎉 نئی اپڈیٹ دستیاب ہے، سیٹنگز میں اپڈیٹ کریں")}
+    if(v.v>APPV){UPDNEW={v:v.v,name:v.name||"جدید",notes:v.notes||"ایپ میں نئی تبدیلیاں اور بہتریاں"};var bs=$("bset");if(bs)bs.classList.add("dot");if(silent)updPop()}
     else{UPDNEW=null;UPDMSG="✓ آپ کے پاس تازہ ترین ورژن ہے"}
   }catch(e){if(!silent)UPDMSG="انٹرنیٹ سے رابطہ نہیں ہو سکا، دوبارہ کوشش کریں"}
   updBusy=false;updUI()}
-function updStep(t){UPDMSG=t;var st=$("updst");if(st)st.textContent=t}
-async function applyUpd(){if(updBusy)return;updBusy=true;var b=$("updbtn");if(b)b.disabled=true;var ts=Date.now(),stage="1";
+function updPop(){if($("updpop")||!UPDNEW)return;var pop=document.createElement("div");pop.id="updpop";
+  pop.innerHTML='<div class="up-c"><div class="up-h"><i>🎉</i><b>نئی اپڈیٹ دستیاب ہے</b><span>ورژن '+UPDNEW.name+'</span></div><div class="up-b"><p class="up-n">'+UPDNEW.notes+'</p><p class="up-t" id="updpt">جب بھی آپ انٹرنیٹ آن کر کے ایپ کھولیں گے اور اپڈیٹ باقی ہوگی، یہ پیغام نظر آئے گا۔</p><button class="up-go" data-a="updgo">⬇️ ابھی اپڈیٹ کریں</button><button class="up-later" data-a="updlater">بعد میں</button></div></div>';
+  pop.addEventListener("click",onAct);document.body.appendChild(pop)}
+function updStep(t){UPDMSG=t;var st=$("updst");if(st)st.textContent=t;var pt=$("updpt");if(pt)pt.textContent=t}
+async function applyUpd(){if(updBusy)return;updBusy=true;var b=$("updbtn");if(b)b.disabled=true;var pp=$("updpop");if(pp)pp.classList.add("busy");var ts=Date.now(),stage="1";
   try{
     updStep("1/4 نئی فائل چیک ہو رہی ہے…");
     var chk=await tf("index.html?t="+ts,25000);if(!chk.ok)throw new Error("سرور جواب نہیں دے رہا");
@@ -441,7 +456,7 @@ async function applyUpd(){if(updBusy)return;updBusy=true;var b=$("updbtn");if(b)
     var rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)for(var j=0;j<rs.length;j++)await rs[j].unregister();
     stage="4";updStep("4/4 ایپ دوبارہ کھل رہی ہے…");
     location.replace(location.pathname.replace(/[^\/]*$/,"")+"index.html?u="+ts)
-  }catch(e){UPDMSG="اپڈیٹ نہیں ہو سکی (مرحلہ "+stage+": "+((e&&e.message)||"خرابی")+")۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں";updBusy=false;updUI()}}
+  }catch(e){UPDMSG="اپڈیٹ نہیں ہو سکی (مرحلہ "+stage+": "+((e&&e.message)||"خرابی")+")۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں";updBusy=false;updUI();var p2=$("updpop");if(p2){p2.classList.remove("busy");var pt=$("updpt");if(pt)pt.textContent=UPDMSG}}}
 function zMsg(t){var e=$("dls");if(e)e.textContent=t}
 function zUrl(p){return new URL(p+(p.indexOf("books/")===0?QV:""),location.href).href}
 async function offAll(){
@@ -536,6 +551,7 @@ var onAct=function(e){var t=e.target.closest("button");if(!t)return;var d=t.data
   if(d.fbc!==undefined){FBS.t=d.fbc;fbUpd();return}
   if(d.fb){fbSend(d.fb);return}
   if(d.a==="about"){about();return}
+  if(d.a==="updlater"){var pl=$("updpop");if(pl)pl.remove();return}
   if(d.a==="persist"){try{navigator.storage.persist().then(function(){stgInfo()})}catch(x){}return}
   if(d.a==="tipmore"){var tm=$("tipm"),op=tm.classList.toggle("open");t.textContent=op?"▲ کم دکھائیں":"▼ مزید دکھائیں";return}
   if(d.a==="offall"){offAll();return}
